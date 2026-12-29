@@ -15,11 +15,12 @@
 |Comparison|Local|Local suite|See limits|[Phase 5](handoff/PHASE-5.md)|
 |Focus group|Local|Local suite|See limits|[Phase 6](handoff/PHASE-6.md)|
 |Kill report|Local|Local suite|See limits|[Phase 6](handoff/PHASE-6.md)|
-|Insights|No|No|Unknown|Not started|
-|Report|No|No|Unknown|Not started|
+|Insights|Local|Local suite|See limits|[Phase 7](handoff/PHASE-7.md)|
+|Report|Local|Local suite|See limits|[Phase 7](handoff/PHASE-7.md)|
 |Phase 1 — Add cookie sessions and private project management|Local scope|Local suite|See note|[Limits](handoff/PHASE-1.md)|
 |Phase 2 — Save founder sources, findings and customer segments|Local scope|Local suite|See note|[Limits](handoff/PHASE-2.md)|
 |Phase 3 — Generate persona versions and persist bounded interviews|Local scope|Local suite|See note|[Limits](handoff/PHASE-3.md)|
 |Phase 4 — Capture local Chromium findings, walkthroughs and fix prompts|Local scope|Local suite|See note|[Limits](handoff/PHASE-4.md)|
 |Phase 5 — Publish consented surveys with QR, polling and hypothesis counts|Local scope|Local suite|See note|[Limits](handoff/PHASE-5.md)|
 |Phase 6 — Run a three-person debate and source-constrained risk review|Local scope|Local suite|See note|[Limits](handoff/PHASE-6.md)|
+|Phase 7 — Export linked hypotheses, survey denominators and site observations|Local scope|Local suite|See note|[Limits](handoff/PHASE-7.md)|

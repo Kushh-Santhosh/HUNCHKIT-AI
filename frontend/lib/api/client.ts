@@ -57,6 +57,7 @@ export type Project = {
     competitors: string[];
     source: string;
   };
+
   research?: {
     source: string;
     source_ids: number[];

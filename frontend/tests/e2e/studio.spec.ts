@@ -62,6 +62,9 @@ for (const width of [390, 820, 1440])
     await expect(page.getByText(/I hear/)).toHaveCount(3);
     await press("Kill my idea");
     await expect(page.getByText("What must be true")).toBeVisible();
+    await press("Build report");
+    await expect(page.getByText("Export Markdown")).toBeVisible();
+    await expect(page.getByText(/Yes: 1\/1/).first()).toBeVisible();
     // flow
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),

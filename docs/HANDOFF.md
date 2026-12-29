@@ -1,7 +1,7 @@
 # Handoff — start here
 
-Latest local milestone [Phase 6](handoff/PHASE-6.md). See its limits before continuing.
-Next step: Extract traceable evidence and export the report.
+Latest local milestone [Phase 7](handoff/PHASE-7.md). See its limits before continuing.
+Next step: Polish the demo, check all viewports and rehearse twice.
 
 ## Needs Kushal
 - Supply a development Supabase project and review migrations before applying them. Hosted auth and RLS remain unverified. Local data uses authenticated SQLite.

@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from app.api.v1.groups import router as groups
 from app.api.v1.interviews import router as interviews
 from app.api.v1.projects import router as projects
+from app.api.v1.reports import router as reports
 from app.api.v1.research import router as research
 from app.api.v1.sites import router as sites
 from app.api.v1.surveys import router as surveys
@@ -32,3 +33,4 @@ app.include_router(interviews, prefix="/api/v1")
 app.include_router(sites, prefix="/api/v1")
 app.include_router(surveys, prefix="/api/v1")
 app.include_router(groups, prefix="/api/v1")
+app.include_router(reports, prefix="/api/v1")
