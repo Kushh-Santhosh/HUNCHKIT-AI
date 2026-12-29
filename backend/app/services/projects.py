@@ -6,6 +6,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.repositories import cloud
 from app.repositories.projects import db, owned, save
 
 
@@ -27,6 +28,8 @@ class Change(BaseModel):
 
 
 def projects(owner: str) -> list[dict[str, Any]]:
+    if cloud.enabled():
+        return cloud.list_projects(owner)
     return [
         json.loads(r[0])
         for r in db().execute(

@@ -2,7 +2,6 @@
 
 import hashlib
 import hmac
-import os
 import secrets
 import sqlite3
 import time
@@ -11,6 +10,7 @@ import httpx
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, EmailStr, Field
 
+from app.repositories import cloud
 from app.repositories.projects import db
 
 router = APIRouter()
@@ -28,16 +28,17 @@ def digest(token: str) -> str:
 def remote(
     path: str, token: str = "", credentials: Credentials | None = None
 ) -> dict[str, str]:
+    url, key = cloud.credentials()
     try:
         response = httpx.request(
             "POST" if credentials or path == "logout" else "GET",
-            os.environ["SUPABASE_URL"] + "/auth/v1/" + path,
+            url + "/auth/v1/" + path,
             headers={
-                "apikey": os.environ["SUPABASE_PUBLISHABLE_KEY"],
+                "apikey": key,
                 "Authorization": "Bearer " + token,
             }
             if token
-            else {"apikey": os.environ["SUPABASE_PUBLISHABLE_KEY"]},
+            else {"apikey": key},
             json=credentials.model_dump() if credentials else None,
             timeout=6,
         )
@@ -50,14 +51,18 @@ def remote(
 
 
 def local() -> bool:
-    return os.getenv("HUNCHKIT_LOCAL") == "1"
+    return not cloud.enabled()
 
 
-def user(request: Request) -> str:
+async def user(request: Request) -> str:
     token = request.cookies.get("hk", "")
     if token:
         if not local():
-            return remote("user", token)["id"]
+            from starlette.concurrency import run_in_threadpool
+
+            verified = await run_in_threadpool(remote, "user", token)
+            cloud.session.set(token)
+            return verified["id"]
         row = (
             db()
             .execute(
@@ -113,6 +118,11 @@ def auth(
         if not token:
             raise HTTPException(403, "Confirm your email before signing in")
     response.set_cookie(
-        "hk", token, httponly=True, samesite="strict", secure=not local(), max_age=3600
+        "hk",
+        token,
+        httponly=True,
+        samesite="strict",
+        secure=request.url.scheme == "https",
+        max_age=3600,
     )
     return {"ok": True}

@@ -1,5 +1,5 @@
 # Handoff — start here
-Latest integration: 2 — Add one-search research and verify citations. Read the entries below in order.
+Latest integration: 3 — Route development persistence through Supabase and test RLS. Read the entries below in order.
 Latest local milestone [Phase 8](handoff/PHASE-8.md). See its limits before continuing.
 Next step: Review the remaining integration gaps in HANDOFF.md before any hosted work. Stop at Phase 8.
 
@@ -20,3 +20,8 @@ All six preflights returned HTTP 503 because backend/.env is absent. No Anthropi
 Empty live source enables one Claude search. Paste founder evidence to skip search. Links must match a returned search result. Invalid or missing citations show an error.
 
 Automated checks used fixtures. No live search was possible without backend/.env.
+
+### [Integration 3 — Route development persistence through Supabase and test RLS](handoff/INTEGRATION-3.md)
+Added authenticated PostgREST storage and restricted survey RPC. Seven migrations passed locally with RLS on 25 tables and two-user isolation. See DEVELOPMENT.md.
+
+No hosted project configured. No hosted migration, existing data transfer or remote isolation check. Project feature data uses a JSON workspace snapshot.

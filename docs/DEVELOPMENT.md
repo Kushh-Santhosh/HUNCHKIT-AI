@@ -1,0 +1,7 @@
+# Integration setup
+
+The development launcher selects live AI. Export LLM_MODE=mock before sourcing local-env.sh for the offline demo. Tests always select fixtures. Keep backend/.env ignored and private. The Anthropic adapter reads ANTHROPIC_API_KEY and LLM_MODEL there only. From backend, run LLM_MODE=live uv run python smoke.py for six small billable checks including one web search. It prints usage or a sanitized error and performs no automatic retries.
+
+For a fresh development Supabase project only, review migrations 0001 through 0007 together before applying in order. Set APP_ENV=development, PERSISTENCE=supabase, SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in the private backend configuration. No service-role key is required. Restart both processes. With PERSISTENCE unset, the application uses local SQLite. An enabled cloud request fails visibly on error. It does not copy existing SQLite accounts or switch to local data on provider failure.
+
+The project record holds an atomic workspace snapshot. Surveys and response payloads use dedicated tables. The public function accepts a token and outputs only questions or a submission receipt. Rehearse policies with npm run test:rls from frontend. This runs migrations in memory against PostgreSQL with two simulated authenticated identities. It does not verify hosted Auth, PostgREST permissions or hosted isolation. Verify those separately against development before relying on the integration.

@@ -10,6 +10,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.api.v1.projects import Owner
+from app.repositories import cloud
 from app.repositories.projects import db, owned
 
 router = APIRouter()
@@ -36,6 +37,8 @@ def digest(token: str) -> str:
 
 
 def setup() -> None:
+    if cloud.enabled():
+        return
     db().executescript("""
  create table if not exists survey(pid text primary key,hash text unique,questions text,active integer);
  create table if not exists responses(hash text,key text,answers text,at real,primary key(hash,key));
@@ -51,6 +54,17 @@ def publish(pid: str, owner: Owner, data: Draft) -> dict[str, str]:
     if data.predictions and len(data.predictions) != len(data.questions):
         raise HTTPException(422, "Match each prediction")
     token = secrets.token_urlsafe(32)
+    if cloud.enabled():
+        cloud.request(
+            "surveys",
+            "POST",
+            data={
+                "project_id": pid,
+                "token_digest": digest(token),
+                "payload": data.model_dump(),
+            },
+        )
+        return {"token": token}
     if (
         not db()
         .execute(
@@ -67,6 +81,14 @@ def publish(pid: str, owner: Owner, data: Draft) -> dict[str, str]:
 def close(pid: str, owner: Owner) -> dict[str, bool]:
     owned(owner, pid)
     setup()
+    if cloud.enabled():
+        cloud.request(
+            "surveys",
+            "PATCH",
+            params={"project_id": "eq." + pid},
+            data={"active": False},
+        )
+        return {"closed": True}
     db().execute("update survey set active=0 where pid=?", (pid,))
     return {"closed": True}
 
@@ -75,17 +97,34 @@ def close(pid: str, owner: Owner) -> dict[str, bool]:
 def live(pid: str, owner: Owner) -> dict[str, Any]:
     owned(owner, pid)
     setup()
-    row = (
-        db()
-        .execute("select hash,questions,active from survey where pid=?", (pid,))
-        .fetchone()
-    )
-    if not row:
-        return {"state": "draft"}
-    answers = [
-        json.loads(x[0])
-        for x in db().execute("select answers from responses where hash=?", (row[0],))
-    ]
+    if cloud.enabled():
+        rows = cloud.request(
+            "surveys", params={"project_id": "eq." + pid, "select": "payload,active"}
+        )
+        if not rows:
+            return {"state": "draft"}
+        row = ("", json.dumps(rows[0]["payload"]), rows[0]["active"])
+        answers = [
+            r["payload"]["answers"]
+            for r in cloud.request(
+                "survey_responses",
+                params={"project_id": "eq." + pid, "select": "payload"},
+            )
+        ]
+    else:
+        row = (
+            db()
+            .execute("select hash,questions,active from survey where pid=?", (pid,))
+            .fetchone()
+        )
+        if not row:
+            return {"state": "draft"}
+        answers = [
+            json.loads(x[0])
+            for x in db().execute(
+                "select answers from responses where hash=?", (row[0],)
+            )
+        ]
     return {
         "state": "open" if row[2] else "closed",
         "total": len(answers),
@@ -104,6 +143,8 @@ def live(pid: str, owner: Owner) -> dict[str, Any]:
 
 @router.post("/public/questions")
 def public(link: Link) -> dict[str, Any]:
+    if cloud.enabled():
+        return cloud.survey(link.token)
     setup()
     row = (
         db()
@@ -123,6 +164,10 @@ def submit(data: Response) -> dict[str, bool]:
     questions = public(data)["questions"]
     if len(questions) != len(data.answers):
         raise HTTPException(422, "Answer all questions")
+    if cloud.enabled():
+        return cloud.survey(
+            data.token, answers=data.answers, consent=data.consent, retry_key=data.key
+        )
     h = digest(data.token)
     c = db()
     c.execute("begin immediate")
