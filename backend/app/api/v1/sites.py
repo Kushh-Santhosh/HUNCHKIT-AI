@@ -10,7 +10,14 @@ from typing import Any, Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
+from app.ai.provider import generate
 from app.api.v1.projects import Owner
+
+
+class Reaction(BaseModel):
+    thought: str = Field(min_length=1, max_length=350)
+
+
 from app.repositories.projects import owned, save
 
 router = APIRouter()
@@ -68,11 +75,22 @@ def scan(pid: str, owner: Owner, target: Target) -> dict[str, Any]:
     result["issues"].sort(key=lambda i: rank.index(i["severity"]))
     result["walks"] = []
     for a in p["people"][-target.count :]:
+        reaction, _ = generate(
+            Reaction,
+            "Give one short simulated first-person reaction to the observed path. Never invent findings.",
+            {
+                "role": a["name"],
+                "goal": target.goal,
+                "priority": a["goal"],
+                "path": result["paths"][len(result["walks"])],
+            },
+            {"thought": a["objection"]},
+        )
         result["walks"].append(
             {
                 "name": a["name"],
                 "goal": target.goal,
-                "thought": a["objection"],
+                "thought": reaction.thought,
                 **result["paths"][len(result["walks"])],
             }
         )

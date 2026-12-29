@@ -6,7 +6,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from app.ai.provider import generate
+from app.ai.provider import generate, mode
 from app.api.v1.interviews import lock
 from app.api.v1.projects import Owner
 from app.repositories.projects import owned, save
@@ -20,6 +20,10 @@ class Panel(BaseModel):
 
 class Turn(BaseModel):
     text: str = Field(max_length=500)
+
+
+class Discussion(BaseModel):
+    lines: list[str] = Field(min_length=6, max_length=6)
 
 
 class Risks(BaseModel):
@@ -37,7 +41,7 @@ def focus(pid: str, owner: Owner, panel: Panel) -> dict[str, Any]:
             raise HTTPException(
                 422, "Choose three different versions from this project"
             )
-        key = sha256(panel.model_dump_json().encode()).hexdigest()
+        key = sha256((mode() + panel.model_dump_json()).encode()).hexdigest()
         if p.get("panel") == key:
             return p
         messages: list[dict[str, str]] = []
@@ -54,24 +58,28 @@ def focus(pid: str, owner: Owner, panel: Panel) -> dict[str, Any]:
                     + a["goal"].lower()
                     + " before switching."
                 )
-                output, _ = generate(
-                    Turn,
-                    "Simulate the next speaker. Address the last objection in one sentence.",
-                    {
-                        "idea": p["solution"] or p["title"],
-                        "speaker": a,
-                        "recent": messages[-2:],
-                    },
-                    {"text": line},
-                )
                 messages.append(
                     {
                         "id": key[:12] + "-" + str(len(messages) + 1),
                         "person": uid,
                         "speaker": a["name"],
-                        "text": output.text,
+                        "text": line,
                     }
                 )
+        discussion, _ = generate(
+            Discussion,
+            "Simulate two rounds of three distinct speakers in order. Give exactly six concise lines responding to each other.",
+            {
+                "idea": p["solution"] or p["title"],
+                "speakers": [
+                    {k: people[i][k] for k in ("name", "goal", "objection")}
+                    for i in panel.ids
+                ],
+            },
+            {"lines": [m["text"] for m in messages]},
+        )
+        for m, text in zip(messages, discussion.lines, strict=True):
+            m["text"] = text
         p.update(panel=key, discussion=messages)
         save(owner, p)
         return p

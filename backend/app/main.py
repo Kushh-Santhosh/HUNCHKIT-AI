@@ -34,3 +34,10 @@ app.include_router(sites, prefix="/api/v1")
 app.include_router(surveys, prefix="/api/v1")
 app.include_router(groups, prefix="/api/v1")
 app.include_router(reports, prefix="/api/v1")
+
+
+@app.get("/api/v1/mode")
+def ai_mode() -> dict[str, str]:
+    from app.ai.provider import mode
+
+    return {"mode": mode()}

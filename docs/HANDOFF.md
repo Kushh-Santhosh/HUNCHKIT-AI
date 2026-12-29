@@ -1,5 +1,5 @@
 # Handoff — start here
-
+Latest integration: 1 — Select live AI and isolate mock tests. Read the entries below in order.
 Latest local milestone [Phase 8](handoff/PHASE-8.md). See its limits before continuing.
 Next step: Review the remaining integration gaps in HANDOFF.md before any hosted work. Stop at Phase 8.
 
@@ -10,3 +10,8 @@ Next step: Review the remaining integration gaps in HANDOFF.md before any hosted
 
 ## Remaining implementation work
 The phase tags are local milestones. The demo uses SQLite project documents. Before hosted use, complete normalized migrations and user-scoped repositories, SSR refresh, and two-user RLS tests. Live generation needs separate smoke verification. The site test now polls local scan progress but the rules, pages and paths are fixture-specific. One survey per project, loopback-only QR and exact-match agreement detection remain limits. No Phase 9 work has started.
+
+### [Integration 1 — Select live AI and isolate mock tests](handoff/INTEGRATION-1.md)
+Runtime defaults to live. Use LLM_MODE=mock before sourcing local-env.sh for fixtures. Run LLM_MODE=live uv run python smoke.py from backend for a manual provider check.
+
+All six preflights returned HTTP 503 because backend/.env is absent. No Anthropic requests or cost. Configure development keys privately, then rerun.

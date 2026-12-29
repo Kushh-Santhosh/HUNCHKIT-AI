@@ -9,6 +9,14 @@ export default function Studio() {
     [selected, select] = useState(""),
     [message, say] = useState(""),
     [busy, wait] = useState(false);
+  const [mode, setMode] = useState("Checking AI mode");
+  useEffect(() => {
+    api<{ mode: string }>("mode")
+      .then((r) =>
+        setMode(r.mode === "mock" ? "Demo fixtures" : "Live AI selected"),
+      )
+      .catch(() => setMode("AI mode unavailable"));
+  }, []);
   const project = items?.find((p) => p.id === selected);
   async function refresh() {
     set(await api<Project[]>("projects"));
@@ -34,7 +42,7 @@ export default function Studio() {
     <main className="studio">
       <header>
         <strong>HunchKit</strong>
-        <span>Local demo · Simulated AI</span>
+        <span>{mode}</span>
         {items && (
           <button
             onClick={() =>

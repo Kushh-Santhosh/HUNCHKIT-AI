@@ -12,6 +12,7 @@ export default defineConfig({
       cwd: "../backend",
       env: {
         HUNCHKIT_LOCAL: "1",
+        LLM_MODE: "mock",
         HUNCHKIT_DB:
           (process.env.TMPDIR || "/tmp") + "/e2e-" + process.pid + ".sqlite",
       },
