@@ -1,0 +1,31 @@
+// Exercise real cookies and project persistence.
+import { test, expect } from "@playwright/test";
+for (const width of [390, 820, 1440])
+  test("studio " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/studio");
+    const email = crypto.randomUUID() + "@example.org";
+    async function login(action: string) {
+      await page.getByLabel("Email").fill(email);
+      await page.getByLabel("Password").fill("test-only");
+      await press(action);
+    }
+    async function press(name: string) {
+      await page.getByRole("button", { name, exact: true }).press("Enter");
+    }
+    await login("Create account");
+    await page.getByLabel("title").fill("Campus");
+    await page.getByLabel("problem").fill("Late registrations");
+    await press("Create project");
+    await expect(page.getByRole("heading", { name: "Campus" })).toBeVisible();
+    await page.reload();
+    await press("Campus");
+    await press("Sign out");
+    await login("Sign in");
+    await press("Campus");
+    await expect(page.getByLabel("Project name")).toHaveValue("Campus");
+    // flow
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  });

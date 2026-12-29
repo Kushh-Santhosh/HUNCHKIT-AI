@@ -1,0 +1,76 @@
+.studio {
+  max-width: 920px;
+  margin: auto;
+  padding: 24px;
+  color: #153530;
+  overflow-wrap: anywhere;
+  font: 16px/1.55 system-ui;
+}
+.studio header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid #ccdcd7;
+  padding-bottom: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.studio header strong {
+  font-size: 24px;
+  letter-spacing: -1px;
+  margin-right: auto;
+}
+.studio h1 {
+  font: bold clamp(30px, 5vw, 48px)/1.2 Georgia;
+  margin: 24px 0;
+}
+.studio h2 {
+  font-size: 23px;
+  font-weight: 650;
+  margin: 12px 0;
+}
+.studio form,
+.studio article {
+  background: #f2f7f5;
+  border-radius: 16px;
+  padding: clamp(16px, 4vw, 32px);
+  margin: 20px 0;
+}
+.studio label {
+  display: block;
+  font-weight: 600;
+  text-transform: capitalize;
+  margin: 12px 0;
+}
+.studio input,
+.studio textarea,
+.studio select {
+  background: white;
+  border: 1px solid #879d98;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+  font-weight: 400;
+  display: block;
+  margin-top: 5px;
+}
+.studio button,
+.studio a {
+  display: inline-block;
+  background: #085e50;
+  color: white;
+  padding: 10px 16px;
+  margin: 6px 6px 6px 0;
+  border-radius: 9px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.studio button:hover {
+  background: #123c36;
+}
+.studio button:disabled {
+  opacity: 0.6;
+}
+.studio [role="alert"] {
+  color: #922c16;
+}

@@ -1,7 +1,9 @@
 # Handoff — start here
 
-- Current phase: 0, locally complete and awaiting founder review
-- Last finished phase: 0 (local verification)
-- Latest note: [Phase 0](handoff/PHASE-0.md)
-- Open blockers: founder confirmation before commit and tag. Hosted CI requires a separately approved push.
-- Next step: read AGENTS.md and the note, inspect git status and log (no commits at handoff), rerun TEST_PLAN.md, then confirm review before committing. Do not begin Phase 1 without direction.
+Latest local milestone [Phase 1](handoff/PHASE-1.md). See its limits before continuing.
+Next step: Build source-grounded research and ICPs locally. Review dev migration before any hosted work.
+
+## Needs Kushal
+- Supply a development Supabase project and review migrations before applying them. Hosted auth and RLS remain unverified. Local data uses authenticated SQLite.
+- No backend/.env was present. Live Anthropic verification needs a separately configured key and model. Use mock mode for the demo.
+- Public hosting and external testing are excluded. Use the local browser for demonstrations.

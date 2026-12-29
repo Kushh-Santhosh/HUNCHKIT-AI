@@ -5,6 +5,9 @@ from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from app.api.v1.projects import router as projects
+from app.security.auth import router as auth
+
 app = FastAPI(title="HunchKit")
 
 
@@ -15,3 +18,7 @@ class Health(BaseModel):
 @app.get("/health")
 def health() -> Health:
     return Health(status="ok")
+
+
+app.include_router(auth, prefix="/api/v1")
+app.include_router(projects, prefix="/api/v1")

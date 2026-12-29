@@ -66,6 +66,9 @@ export default function Home() {
         <RefreshCw aria-hidden />
         Check again
       </Button>
+      <a href="/studio" className="block mt-8 underline">
+        Open research studio
+      </a>
     </main>
   );
 }

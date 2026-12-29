@@ -3,12 +3,18 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "tests/e2e",
   workers: 1,
+  timeout: 12000,
   use: { baseURL: "http://127.0.0.1:3000" },
   webServer: [
     {
       command:
         "uv run --locked fastapi dev app/main.py --host 127.0.0.1 --port 8000",
       cwd: "../backend",
+      env: {
+        HUNCHKIT_LOCAL: "1",
+        HUNCHKIT_DB:
+          (process.env.TMPDIR || "/tmp") + "/e2e-" + process.pid + ".sqlite",
+      },
       url: "http://127.0.0.1:8000/health",
     },
     {

@@ -17,3 +17,4 @@
 |Kill report|No|No|Unknown|Not started|
 |Insights|No|No|Unknown|Not started|
 |Report|No|No|Unknown|Not started|
+|Phase 1 — Add cookie sessions and private project management|Local scope|Local suite|See note|[Limits](handoff/PHASE-1.md)|
