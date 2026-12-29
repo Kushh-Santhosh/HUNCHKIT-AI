@@ -33,6 +33,10 @@ def report(pid: str, owner: Owner) -> dict[str, Any]:
         lines.append(
             "Identical responses detected. Test with real people before trusting agreement."
         )
+    for citation in r.get("citations", []):
+        lines.append(
+            "Web evidence: " + plain(citation["claim"]) + " — " + plain(citation["url"])
+        )
     for f in data["findings"]:
         lines.append(
             "Inference: " + f["claim"] + " [Source](#m-" + plain(f["id"]) + ")"

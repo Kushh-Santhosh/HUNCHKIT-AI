@@ -5,7 +5,7 @@ from typing import Any
 from fastapi import HTTPException
 from pydantic import BaseModel, Field
 
-from app.ai.provider import generate
+from app.ai.provider import generate, mode
 
 
 class Research(BaseModel):
@@ -18,6 +18,10 @@ class Research(BaseModel):
 def research(p: dict[str, Any], source: str) -> dict[str, Any]:
     audience = p.get("audience") or p["title"] + " users"
     problem = p["problem"] or p["title"]
+    if not source and mode() == "live":
+        from app.ai.web_research import web_research
+
+        return web_research(problem, audience)
     result, meta = generate(
         Research,
         "Identify a finding, unknowns and 2-4 distinct customer segments. Cite only source 1 if supplied.",

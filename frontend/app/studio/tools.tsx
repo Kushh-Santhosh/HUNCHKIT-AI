@@ -58,7 +58,7 @@ export default function Tools({
             name="source"
             maxLength={4000}
             defaultValue={r?.source}
-            placeholder="Paste a source excerpt or leave blank to explore assumptions"
+            placeholder="Paste evidence to skip search. In live mode, leave blank for one web search."
           />
         </label>
         <button disabled={busy}>Run research</button>
@@ -71,11 +71,21 @@ export default function Tools({
               : "Model analysis"}
           </b>
           <p>
-            {r.source_ids.length
-              ? "Founder source 1"
-              : "Inference · No evidence"}{" "}
+            {r.citations?.length
+              ? "Web evidence"
+              : r.source_ids.length
+                ? "Founder source 1"
+                : "Inference · No evidence"}{" "}
             — {r.finding}
           </p>
+          {r.citations?.map((c, i) => (
+            <div key={i}>
+              <p>{c.claim}</p>
+              <a href={c.url} target="_blank" rel="noopener noreferrer">
+                {c.title}
+              </a>
+            </div>
+          ))}
           {r.source && (
             <details>
               <summary>Source 1</summary>

@@ -59,6 +59,7 @@ export type Project = {
   };
 
   research?: {
+    citations?: { title: string; url: string; claim: string }[];
     source: string;
     source_ids: number[];
     finding: string;

@@ -1,5 +1,5 @@
 # Handoff — start here
-Latest integration: 1 — Select live AI and isolate mock tests. Read the entries below in order.
+Latest integration: 2 — Add one-search research and verify citations. Read the entries below in order.
 Latest local milestone [Phase 8](handoff/PHASE-8.md). See its limits before continuing.
 Next step: Review the remaining integration gaps in HANDOFF.md before any hosted work. Stop at Phase 8.
 
@@ -15,3 +15,8 @@ The phase tags are local milestones. The demo uses SQLite project documents. Bef
 Runtime defaults to live. Use LLM_MODE=mock before sourcing local-env.sh for fixtures. Run LLM_MODE=live uv run python smoke.py from backend for a manual provider check.
 
 All six preflights returned HTTP 503 because backend/.env is absent. No Anthropic requests or cost. Configure development keys privately, then rerun.
+
+### [Integration 2 — Add one-search research and verify citations](handoff/INTEGRATION-2.md)
+Empty live source enables one Claude search. Paste founder evidence to skip search. Links must match a returned search result. Invalid or missing citations show an error.
+
+Automated checks used fixtures. No live search was possible without backend/.env.

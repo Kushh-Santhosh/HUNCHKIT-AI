@@ -26,3 +26,4 @@
 |Phase 7 — Export linked hypotheses, survey denominators and site observations|Local scope|Local suite|See note|[Limits](handoff/PHASE-7.md)|
 |Phase 8 — Polish responsive navigation, show scan progress and rehearse the demo twice|Local scope|Local suite|See note|[Limits](handoff/PHASE-8.md)|
 |Integration 1 — Select live AI and isolate mock tests|Partial|Local suite|See note|[Evidence](handoff/INTEGRATION-1.md)|
+|Integration 2 — Add one-search research and verify citations|Partial|Local suite|See note|[Evidence](handoff/INTEGRATION-2.md)|

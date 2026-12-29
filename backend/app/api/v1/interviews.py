@@ -77,7 +77,8 @@ def personas(pid: str, owner: Owner, data: Input) -> dict[str, Any]:
                 **person.model_dump(),
                 "id": str(uuid4()),
                 "segment": segment,
-                "evidence": r["source"],
+                "evidence": r["source"]
+                or ", ".join(c["url"] for c in r.get("citations", [])),
                 "version": len(people) + 1,
             }
         )
