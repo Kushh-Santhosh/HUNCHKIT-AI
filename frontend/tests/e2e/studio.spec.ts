@@ -27,6 +27,10 @@ for (const width of [390, 820, 1440])
     await page.getByLabel("Founder source").fill("Signups close early");
     await press("Run research");
     await expect(page.getByText("Customer segments")).toBeVisible();
+    await press("Generate personas");
+    await page.getByLabel("Interview question").fill("Would you switch?");
+    await press("Ask persona");
+    await expect(page.getByText(/My priority/)).toBeVisible();
     // flow
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),

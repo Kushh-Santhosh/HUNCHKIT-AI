@@ -22,6 +22,16 @@ export async function api<T>(
   return value;
 }
 export type Project = {
+  people?: {
+    name: string;
+    id: string;
+    version: number;
+    segment: string;
+    goal: string;
+    objection: string;
+    evidence: string;
+  }[];
+  chats?: Record<string, { id: string; question: string; reply: string }[]>;
   research?: {
     source: string;
     source_ids: number[];
@@ -38,4 +48,9 @@ export type Project = {
   geography: string;
   business_model: string;
   archived: boolean;
+};
+export type Props = {
+  p: Project;
+  busy: boolean;
+  act: (path: string, data?: object) => Promise<void>;
 };
