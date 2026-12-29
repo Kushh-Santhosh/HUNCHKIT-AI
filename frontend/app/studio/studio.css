@@ -74,3 +74,8 @@
 .studio [role="alert"] {
   color: #922c16;
 }
+.studio article:fullscreen {
+  overflow: auto;
+  background: white;
+  padding: 32px;
+}

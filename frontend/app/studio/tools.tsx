@@ -1,6 +1,7 @@
 // Keep persisted work visible when a new request fails.
 import Interviews from "./interviews";
 import Sites from "./sites";
+import Surveys from "./surveys";
 import { api, Project } from "@/lib/api/client";
 import { useState } from "react";
 export default function Tools({
@@ -78,6 +79,7 @@ export default function Tools({
       )}
       <Interviews p={p} act={act} busy={busy} />
       <Sites p={p} act={act} busy={busy} />
+      <Surveys p={p} act={act} busy={busy} />
       {/* more */}
     </section>
   );

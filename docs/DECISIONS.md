@@ -8,3 +8,4 @@
 - Phase 2 — Single pasted source per run, no live verification. Local results replace the current analysis. Remote migrations are schema drafts.
 - Phase 3 — Demo replies use fixed stances. Each version has one transcript. Live output not verified.
 - Phase 4 — Offline fixed demo only. Node Playwright, bounded scripted persona paths and selected axe rules. No streaming step feed, arbitrary URL testing or remote screenshot bucket.
+- Phase 5 — One survey per project. Preserve the fragment link before reload. Loopback QR cannot be opened from a separate phone. Demo rate limit is per survey.

@@ -49,6 +49,7 @@ export type Project = {
       outcome: string;
     }[];
   };
+
   research?: {
     source: string;
     source_ids: number[];

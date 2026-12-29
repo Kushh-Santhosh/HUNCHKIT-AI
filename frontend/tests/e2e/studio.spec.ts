@@ -44,6 +44,20 @@ for (const width of [390, 820, 1440])
           page.getByText(evidence, { exact: false }).first(),
         ).toBeVisible({ timeout: 45000 });
     }
+    await press("Publish survey");
+    const href = await page.getByText("Answer survey").getAttribute("href");
+    const guest = await page
+      .context()
+      .browser()!
+      .newPage({ viewport: { width, height: 900 } });
+    await guest.goto(href!);
+    await guest.getByRole("checkbox").press("Space");
+    for (const select of await guest.getByRole("combobox").all())
+      await select.selectOption("Yes");
+    await guest.getByText("Submit answers").press("Enter");
+    await expect(guest.getByText("Response saved")).toBeVisible();
+    await guest.close();
+    await expect(page.getByText("1 response collected")).toBeVisible();
     // flow
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
