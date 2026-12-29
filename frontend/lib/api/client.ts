@@ -22,6 +22,10 @@ export async function api<T>(
   return value;
 }
 export type Project = {
+  stage?: string;
+  failure?: string;
+  ai_mode?: string;
+  url?: string;
   people?: {
     name: string;
     id: string;
@@ -43,6 +47,12 @@ export type Project = {
     }[];
     pages: { file: string; width: number; image: string; load: number }[];
     walks: {
+      steps?: {
+        page: string;
+        label: string;
+        reaction: string;
+        action: string;
+      }[];
       name: string;
       goal: string;
       thought: string;

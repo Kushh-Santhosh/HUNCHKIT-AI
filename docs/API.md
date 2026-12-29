@@ -16,3 +16,7 @@ FastAPI serves GET /health. Next.js proxies it through GET /api/health with an u
 |GET|/projects/{pid}/live, /report|Owner-only counts and evidence export|
 
 401 requires a new sign-in. 404 hides unavailable projects or surveys. 409 indicates conflict. 422 requires valid inputs. 429 asks clients to wait. 502 and 503 indicate upstream or configuration failure. The current demo uses FastAPI detail errors on v1 routes. Standardized production error envelopes are pending.
+
+## URL-first runs
+
+POST /api/v1/start accepts url, description (up to 500 characters) and permission (true). It returns a project id and issues a private HttpOnly guest cookie when no session exists. Local guest access lasts 24 hours. Hosted use requires Supabase anonymous authentication enabled or an existing session. Poll GET /api/v1/projects/{id} for stage, failure, people and scan. Complete and Failed are terminal. Background work runs in the local server process and will not resume after its restart.

@@ -11,6 +11,7 @@ from app.api.v1.projects import router as projects
 from app.api.v1.reports import router as reports
 from app.api.v1.research import router as research
 from app.api.v1.sites import router as sites
+from app.api.v1.start import router as start
 from app.api.v1.surveys import router as surveys
 from app.security.auth import router as auth
 
@@ -26,6 +27,7 @@ def health() -> Health:
     return Health(status="ok")
 
 
+app.include_router(start, prefix="/api/v1")
 app.include_router(auth, prefix="/api/v1")
 app.include_router(projects, prefix="/api/v1")
 app.include_router(research, prefix="/api/v1")

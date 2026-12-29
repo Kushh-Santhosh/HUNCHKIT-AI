@@ -184,6 +184,7 @@ def collect(url: str) -> list[dict[str, Any]]:
         for tag in soup.select("link"):
             tag.decompose()
         labels = []
+        links: dict[str, str] = {}
         for tag in soup.select("a[href]"):
             path = urljoin(final, str(tag["href"])).split("#")[0]
             try:
@@ -192,13 +193,18 @@ def collect(url: str) -> list[dict[str, Any]]:
                 continue
             if not r.rules.can_fetch(AGENT, path):
                 continue
-            labels.append(tag.get_text(" ", strip=True)[:70])
+            label = tag.get_text(" ", strip=True)[:70] or str(tag.get("title", ""))[:70]
+            if label:
+                links[path] = label
+            labels.append(label)
             if (
                 path.rstrip("/") != url.rstrip("/")
                 and path not in queue
                 and not any(x["url"] == path for x in pages)
                 and path != final
-                and re.fullmatch(r"/[a-zA-Z0-9/_-]{1,120}", urlsplit(path).path)
+                and re.fullmatch(
+                    r"/[a-zA-Z0-9/_-]{1,180}(?:\.html?)?", urlsplit(path).path
+                )
             ):
                 queue.append(path)
         for tag in soup.find_all(True):
@@ -220,6 +226,8 @@ def collect(url: str) -> list[dict[str, Any]]:
                 "load": load,
                 "status": status,
                 "labels": labels[:30],
+                "links": links,
+                "text": soup.get_text(" ", strip=True)[:1700],
             }
         )
     return pages

@@ -9,8 +9,10 @@ import { useState } from "react";
 export default function Tools({
   p,
   refresh,
+  deeper = false,
 }: {
   p: Project;
+  deeper?: boolean;
   refresh: () => Promise<void>;
 }) {
   const [busy, set] = useState(false),
@@ -30,18 +32,20 @@ export default function Tools({
   const r = p.research;
   return (
     <section>
-      <nav aria-label="Project sections">
-        <a href="#research">Research</a>
-        {r && <a href="#people">Interviews</a>}
-        {p.people && (
-          <>
-            <a href="#discussion">Focus group</a>
-            <a href="#scan">Site test</a>
-          </>
-        )}
-        <a href="#survey">Survey</a>
-        <a href="#report">Report</a>
-      </nav>
+      {!deeper && (
+        <nav aria-label="Project sections">
+          <a href="#research">Research</a>
+          {r && <a href="#people">Interviews</a>}
+          {p.people && (
+            <>
+              <a href="#discussion">Focus group</a>
+              <a href="#scan">Site test</a>
+            </>
+          )}
+          <a href="#survey">Survey</a>
+          <a href="#report">Report</a>
+        </nav>
+      )}
       {busy && <p role="status">Working…</p>}
       {error && <p role="alert">{error}</p>}
       <form
@@ -105,15 +109,19 @@ export default function Tools({
       <div id="people">
         <Interviews p={p} act={act} busy={busy} />
       </div>
-      <div id="discussion">
-        <Groups p={p} act={act} busy={busy} />
-      </div>
-      <div id="scan">
-        <Sites p={p} act={act} busy={busy} />
-      </div>
-      <div id="survey">
-        <Surveys p={p} act={act} busy={busy} />
-      </div>
+      {!deeper && (
+        <>
+          <div id="discussion">
+            <Groups p={p} act={act} busy={busy} />
+          </div>
+          <div id="scan">
+            <Sites p={p} act={act} busy={busy} />
+          </div>
+          <div id="survey">
+            <Surveys p={p} act={act} busy={busy} />
+          </div>
+        </>
+      )}
       <div id="report">
         <Reports p={p} act={act} busy={busy} />
       </div>{" "}

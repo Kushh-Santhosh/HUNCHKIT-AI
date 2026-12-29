@@ -30,3 +30,4 @@
 |Integration 3 — Route development persistence through Supabase and test RLS|Partial|Local suite|See note|[Evidence](handoff/INTEGRATION-3.md)|
 |Integration 4 — read-only snapshots|Local implementation|17 backend, 6 browser, RLS checks passed|Two approved practice sites checked|[Pause point](HANDOFF.md)|
 |Integration 5 — Serve anonymous surveys over Wi-Fi and verify QR links|Complete locally|Local suite|See note|[Evidence](handoff/INTEGRATION-5.md)|
+|URL-first studio|Implemented locally|26 backend and 9 browser tests passed|Live AI blocked by missing configuration|[Evidence](handoff/URL-FIRST.md)|

@@ -1,8 +1,10 @@
-# Handoff — HunchKit integrations
-Latest integration: 5 — Serve anonymous surveys over Wi-Fi and verify QR links. Read the entries below in order.
-## Where to resume
+# Handoff — URL-first studio
 
-The local integration work through step 5 is committed. Do not redo the practice checks. Next, when development configuration is available, verify the six live AI workflows and hosted isolation as described in DEVELOPMENT.md. No production data, pushes or deployments. Use PHONE_SURVEYS.md for a same-Wi-Fi rehearsal.
+Latest tag: url-first-v1. Read [the verification note](handoff/URL-FIRST.md). The primary route is /studio. The previous manual project flow remains available at /workspace. The studio and backend were left running on loopback ports 3000 and 8000 with the survey-only listener on the private Wi-Fi address, port 3100.
+
+## Next action
+
+Check for backend/.env without printing its contents. Once the founder has configured ANTHROPIC_API_KEY and LLM_MODEL, run a fresh authorized Books to Scrape assessment through /studio in live mode. Verify exactly three distinct personas, link choices, screenshot references, any stuck points, and real usage. Do not substitute fixtures on failure. The provider rereads the file on each call. Do not visit any of Kushal’s own sites.
 
 ## Needs Kushal
 

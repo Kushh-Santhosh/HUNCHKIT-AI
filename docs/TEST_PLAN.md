@@ -27,3 +27,5 @@ The studio suite signs up, reloads, signs out and back in, runs research, genera
 ## Survey sharing
 
 Use npm run test:rls for disposable database checks. The Playwright suite defaults to loopback. To exercise the current Mac Wi-Fi address on a trusted network, run TEST_SURVEY_IP=$(ipconfig getifaddr en0) npm test from frontend after sourcing the repository helper. The suite decodes screenshots of the actual QR, opens the decoded link in a new context, checks anonymous submission and counts, and checks that private routes return 404 through port 3100.
+
+The URL-first suite uses the offline demo in mock mode at all three widths, checks the permission control, three cards, six step images, results on reload and follow-up controls. The backend suite covers omitted permission, cross-session denial, restricted URLs and live configuration failure with no model response. A separate live check requires the private backend configuration. Stop existing servers before running Playwright on the default ports.

@@ -1,6 +1,10 @@
-# Six-minute local demo
+# Website-first demo
 
-Start both services per the README. Keep both terminals open. Open http://127.0.0.1:3000/studio in Chromium. The local environment uses mock AI. All accounts and responses are stored in the ignored local SQLite database. Use demo credentials only.
+Start the services per README. At /studio enter https://books.toscrape.com, describe the bookstore, confirm permission and choose Test my website. Observe the three simulated role cards, read-only snapshots and visitor steps. Check an issue, copy its fix prompt, then try the focus group, Kill my idea or the QR survey. If the provider fails, read the error. Technical evidence remains available. No real account or form on the target is used. For the offline fixture use http://localhost:4179 in mock mode.
+
+## Optional manual workspace
+
+Start both services per the README. Keep both terminals open. For this separate script set LLM_MODE=mock and open http://127.0.0.1:3000/workspace in Chromium. All accounts and responses are stored in the ignored local SQLite database. Use demo credentials only.
 
 1. **0:00–0:45** Create a local account with an email address and a unique demo password of at least eight characters. Create Campus, describing late registration, a check-in list and student organizers.
 2. **0:45–1:30** Run research with an excerpt you have permission to use. Leave it empty to demonstrate the no-evidence state. Select a segment and generate personas. Their goals are unverified assumptions.

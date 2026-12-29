@@ -12,3 +12,4 @@
 - Phase 6 — Mock debate uses two scripted rounds. Competitors are unknown unless explicitly supplied and identified. Local storage retains the latest panel.
 - Phase 7 — Heuristic extraction and identical-answer warnings only. No validation score or model-generated statistics.
 - Phase 8 — Local mock demo only. No physical phone, hosted demo, live AI, hosted CI or Supabase verification. Site paths are scripted. See docs/DEMO.md.
+- URL-first v1 — Issue a private guest session for direct starts, keep manual projects under /workspace, limit model navigation to previously captured links and retain observations when AI fails.

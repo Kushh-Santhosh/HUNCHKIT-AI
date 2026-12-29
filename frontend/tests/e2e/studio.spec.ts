@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
 for (const width of [390, 820, 1440])
   test("studio " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/studio");
+    await page.goto("/workspace");
     const email = crypto.randomUUID() + "@example.org";
     async function login(action: string) {
       await page.getByLabel("Email").fill(email);

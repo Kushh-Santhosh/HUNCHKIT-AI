@@ -67,7 +67,7 @@ export default function Home() {
         Check again
       </Button>
       <a href="/studio" className="block mt-8 underline">
-        Open research studio
+        Test a website
       </a>
     </main>
   );

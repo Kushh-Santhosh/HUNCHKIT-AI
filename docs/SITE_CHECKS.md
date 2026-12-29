@@ -12,3 +12,7 @@ The reader checks robots.txt, resolves addresses for every fetch, blocks non-pub
 ## Resumed practice checks — 29 December 2026
 
 Only the two approved practice sites were checked after resumption. No form interactions, accounts, or writes. TodoMVC redirected to /todomvc/ on the same host and returned 200. Books to Scrape returned 200 at /. The offline renderer produced four snapshots. At 390 and 1440 px respectively, the static layout heuristic flagged 2 and 3 small controls on TodoMVC and 61 and 68 on Books to Scrape. These counts are candidates for visual review, not confirmed live accessibility violations. Scripts and forms were omitted.
+
+## URL-first browser run
+
+The 29 December live-mode Books to Scrape run captured /, /index.html and /catalogue/category/books_1/index.html at 390 and 1440 px. The first two URLs may represent the same page. Per snapshot, the static heuristic flagged 61 small controls on mobile and 68 on desktop. These are candidate findings, not unique confirmed defects. No external forms, login or purchase flows were used. The provider had no configuration and no persona results were created.

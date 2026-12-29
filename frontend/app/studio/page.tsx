@@ -1,187 +1,136 @@
 "use client";
-// Restore sessions through an authenticated request.
-import Tools from "./tools";
-import { useState, useEffect } from "react";
+// Each tab resumes its own session-scoped run from the URL fragment.
+import { useEffect, useState } from "react";
+import { ArrowRight, Globe2, ScanLine } from "lucide-react";
 import { api, Project } from "@/lib/api/client";
+import Results from "./results";
 import "./studio.css";
+import "./journey.css";
 export default function Studio() {
-  const [items, set] = useState<Project[] | null>(),
-    [selected, select] = useState(""),
-    [message, say] = useState(""),
+  const [id, select] = useState(""),
+    [project, set] = useState<Project>(),
+    [error, say] = useState(""),
     [busy, wait] = useState(false);
-  const [mode, setMode] = useState("Checking AI mode");
   useEffect(() => {
-    api<{ mode: string }>("mode")
-      .then((r) =>
-        setMode(r.mode === "mock" ? "Demo fixtures" : "Live AI selected"),
-      )
-      .catch(() => setMode("AI mode unavailable"));
-  }, []);
-  const project = items?.find((p) => p.id === selected);
-  async function refresh() {
-    set(await api<Project[]>("projects"));
-  }
-  useEffect(() => {
-    api<Project[]>("projects")
-      .then(set)
-      .catch(() => set(null));
-  }, []);
-  async function run(action: () => Promise<void>) {
-    wait(true);
-    say("");
-    try {
-      await action();
-    } catch (e) {
-      say(String(e));
-      if (String(e).includes("Sign in again")) set(null);
-    } finally {
-      wait(false);
+    function restore() {
+      const hash = location.hash.slice(1);
+      select(/^[a-f0-9-]{36}$/.test(hash) ? hash : "");
+      set(undefined);
+      say("");
     }
-  }
+    restore();
+    window.addEventListener("hashchange", restore);
+    return () => window.removeEventListener("hashchange", restore);
+  }, []);
+  useEffect(() => {
+    if (!id) return;
+    let active = true,
+      timer: ReturnType<typeof setTimeout>;
+    const poll = async () => {
+      try {
+        const p = await api<Project>("projects/" + id);
+        if (!active) return;
+        set(p);
+        if (p.stage !== "Complete" && p.stage !== "Failed")
+          timer = setTimeout(poll, 750);
+      } catch (e) {
+        if (active) say(String(e));
+      }
+    };
+    void poll();
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [id]);
   return (
-    <main className="studio">
+    <main className="studio journey">
       <header>
         <strong>HunchKit</strong>
-        <span>{mode}</span>
-        {items && (
+        {id ? (
           <button
-            onClick={() =>
-              run(async () => {
-                await api("auth/logout", {});
-                set(null);
-                select("");
-              })
-            }
-          >
-            Sign out
-          </button>
-        )}
-      </header>
-      {message && <p role="alert">{message}</p>}
-      {items === undefined ? (
-        <p>Checking session…</p>
-      ) : items === null ? (
-        <form
-          className="account"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const data = Object.fromEntries(new FormData(e.currentTarget));
-            const action = (
-              e.nativeEvent as SubmitEvent
-            ).submitter?.getAttribute("value");
-            run(async () => {
-              await api("auth/" + action, data);
-              await refresh();
-            });
-          }}
-        >
-          <h1>Your research studio</h1>
-          <p>
-            Explore a hunch, interview simulated customers and compare their
-            answers with a real survey.
-          </p>
-          <label>
-            Email
-            <input autoComplete="email" type="email" name="email" required />
-          </label>
-          <label>
-            Password
-            <input
-              autoComplete="current-password"
-              type="password"
-              name="password"
-              minLength={8}
-              required
-            />
-          </label>
-          <button disabled={busy} value="login">
-            Sign in
-          </button>
-          <button disabled={busy} value="signup">
-            Create account
-          </button>
-        </form>
-      ) : project ? (
-        <>
-          <button onClick={() => select("")}>← Projects</button>
-          <h1>{project.title}</h1>
-          <p>{project.problem}</p>
-          <details>
-            <summary>Project settings</summary>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const title = new FormData(e.currentTarget).get("title");
-                run(async () => {
-                  await api("projects/" + selected, { title }, "PATCH");
-                  await refresh();
-                });
-              }}
-            >
-              <label>
-                Project name
-                <input name="title" required defaultValue={project.title} />
-              </label>
-              <button>Rename</button>
-              <button
-                type="button"
-                onClick={() =>
-                  run(async () => {
-                    await api(
-                      "projects/" + selected,
-                      { archived: !project.archived },
-                      "PATCH",
-                    );
-                    await refresh();
-                    select("");
-                  })
-                }
-              >
-                {project.archived ? "Restore" : "Archive"}
-              </button>
-            </form>
-          </details>
-          <Tools key={project.id} p={project} refresh={refresh} />
-        </>
-      ) : (
-        <>
-          <h1>Projects</h1>
-          {!items.length && <p>Create your first research project.</p>}
-          {items.map((p) => (
-            <button key={p.id} onClick={() => select(p.id)}>
-              {p.title}
-              {p.archived ? " · Archived" : ""}
-            </button>
-          ))}
-          <form
-            className="idea"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const data = Object.fromEntries(new FormData(e.currentTarget));
-              run(async () => {
-                const p = await api<Project>("projects", data);
-                await refresh();
-                select(p.id);
-              });
+            onClick={() => {
+              location.hash = "";
             }}
           >
-            <h2>New project</h2>
-            {[
-              "title",
-              "problem",
-              "solution",
-              "audience",
-              "geography",
-              "business_model",
-            ].map((key) => (
-              <label key={key}>
-                {key[0].toUpperCase() + key.slice(1).replace("_", " ")}
-                <input name={key} required={key === "title"} />
-              </label>
-            ))}
-            <button disabled={busy}>Create project</button>
-          </form>
-        </>
+            New test
+          </button>
+        ) : (
+          <a href="/workspace">Workspace</a>
+        )}
+      </header>
+      {error && <p role="alert">{error}</p>}
+      {!id ? (
+        <form
+          className="launch"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const data = new FormData(e.currentTarget);
+            wait(true);
+            say("");
+            try {
+              const result = await api<{ id: string }>("start", {
+                url: String(data.get("url")).trim(),
+                description: data.get("description"),
+                permission: data.has("permission"),
+              });
+              location.hash = result.id;
+            } catch (e) {
+              say(String(e));
+            } finally {
+              wait(false);
+            }
+          }}
+        >
+          <ScanLine size={36} aria-hidden />
+          <h1>Paste your website URL</h1>
+          <div className="url">
+            <Globe2 aria-hidden size={21} />
+            <input
+              aria-label="Paste your website URL"
+              type="url"
+              required
+              name="url"
+              maxLength={1500}
+              placeholder="https://example.com"
+              onChange={(e) => {
+                const checkbox = e.currentTarget.form?.querySelector(
+                  "input[type=checkbox]",
+                );
+                if (checkbox instanceof HTMLInputElement)
+                  checkbox.checked = false;
+              }}
+            />
+          </div>
+          <label>
+            What is your startup about?
+            <textarea
+              name="description"
+              rows={2}
+              maxLength={500}
+              placeholder="Who do you help, and what can they do here?"
+            />
+          </label>
+          <label className="confirm">
+            <input type="checkbox" name="permission" required />I own this site
+            or have permission to test it
+          </label>
+          <button disabled={busy}>
+            {busy ? "Starting…" : "Test my website"}{" "}
+            <ArrowRight size={18} aria-hidden />
+          </button>
+          <small>
+            Public pages only. Three simulated visitors. No sign-ins, purchases
+            or form submissions.
+          </small>
+        </form>
+      ) : project ? (
+        <Results
+          p={project}
+          refresh={async () => set(await api<Project>("projects/" + id))}
+        />
+      ) : (
+        !error && <p role="status">Opening your test…</p>
       )}
     </main>
   );
