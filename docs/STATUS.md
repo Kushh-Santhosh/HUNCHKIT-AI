@@ -1,0 +1,19 @@
+# Feature status
+
+|Feature|Built|Tested|Known bugs|Notes|
+|---|---|---|---|---|
+|Foundation and health|Yes|Local|None observed in final checks|Hosted CI pending|
+|Auth|No|No|Unknown|Not started|
+|Projects|No|No|Unknown|Not started|
+|Research|No|No|Unknown|Not started|
+|ICPs|No|No|Unknown|Not started|
+|Personas|No|No|Unknown|Not started|
+|Interviews|No|No|Unknown|Not started|
+|Site test|No|No|Unknown|Not started|
+|Survey|No|No|Unknown|Not started|
+|QR live view|No|No|Unknown|Not started|
+|Comparison|No|No|Unknown|Not started|
+|Focus group|No|No|Unknown|Not started|
+|Kill report|No|No|Unknown|Not started|
+|Insights|No|No|Unknown|Not started|
+|Report|No|No|Unknown|Not started|

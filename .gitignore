@@ -1,0 +1,10 @@
+.local/
+.env*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.*_cache/
+test-results/
+playwright-report/
+.DS_Store

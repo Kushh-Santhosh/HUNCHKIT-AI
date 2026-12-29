@@ -1,0 +1,6 @@
+# Decisions
+
+- 2026-12-29 — Preserve the existing Next.js scaffold and exact plan copy to resume interrupted setup.
+- 2026-12-29 — Use a fixed health proxy to avoid forwarding arbitrary routes. Disable caching so an outage is visible.
+- 2026-12-29 — Keep dependencies and caches local through local-env.sh. Use mock mode and disable site testing by default.
+- 2026-12-29 — Use strict mypy alongside TypeScript to check both services. Defer database and model clients until their phases.
