@@ -33,6 +33,7 @@ export type Project = {
   }[];
   chats?: Record<string, { id: string; question: string; reply: string }[]>;
   scan?: {
+    ai_error?: string;
     issues: {
       file: string;
       width: number;

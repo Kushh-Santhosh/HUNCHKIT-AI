@@ -38,8 +38,8 @@ for (const width of [390, 820, 1440])
     await press("Ask persona");
     await expect(page.getByText(/My priority/)).toBeVisible();
     {
-      await page.getByLabel("I own this demo").press("Space");
-      await press("Test demo site");
+      await page.getByLabel("I own this site").press("Space");
+      await press("Run site test");
       for (const evidence of [
         "Horizontal overflow",
         "Demo pricing error",

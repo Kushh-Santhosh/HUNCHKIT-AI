@@ -1,5 +1,6 @@
 """Run one bounded, read-only fixture scan at a time."""
 
+import http.client
 import json
 import subprocess
 import tempfile
@@ -8,10 +9,11 @@ from threading import Lock
 from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.ai.provider import generate
 from app.api.v1.projects import Owner
+from app.sitetest.public import collect, safe
 
 
 class Reaction(BaseModel):
@@ -38,7 +40,18 @@ def progress(pid: str, owner: Owner) -> list[str]:
 
 
 class Target(BaseModel):
-    url: Literal["http://localhost:4179"]
+    url: str = Field(max_length=1500)
+
+    @field_validator("url")
+    @classmethod
+    def validate_site(cls, value: str) -> str:
+        if value != "http://localhost:4179":
+            try:
+                safe(value)
+            except HTTPException as exc:
+                raise ValueError(exc.detail) from None
+        return value
+
     permission: Literal[True]
     goal: Literal["Find price", "Join"]
     count: int = Field(ge=1, le=3)
@@ -57,8 +70,20 @@ def scan(pid: str, owner: Owner, target: Target) -> dict[str, Any]:
         ) as tmp:
             path = Path(tmp) / "progress"
             running[pid] = path
+            args = ["node", "scan.mjs", str(target.count), target.goal, str(path)]
+            if target.url != "http://localhost:4179":
+                docs = Path(tmp) / "pages.json"
+                docs.write_text(json.dumps(collect(target.url)))
+                args = [
+                    "node",
+                    "public-scan.mjs",
+                    str(docs),
+                    str(path),
+                    str(target.count),
+                    target.goal,
+                ]
             raw = subprocess.run(
-                ["node", "scan.mjs", str(target.count), target.goal, str(path)],
+                args,
                 cwd=Path(__file__).resolve().parents[4] / "frontend",
                 capture_output=True,
                 timeout=40,
@@ -66,8 +91,10 @@ def scan(pid: str, owner: Owner, target: Target) -> dict[str, Any]:
             )
             result = json.loads(raw.stdout)
             result["steps"] = path.read_text().splitlines()
-    except (subprocess.SubprocessError, ValueError):
-        raise HTTPException(502, "Scan failed. Check Chromium installation.") from None
+    except (subprocess.SubprocessError, ValueError, OSError, http.client.HTTPException):
+        raise HTTPException(
+            502, "Scan failed. Check the public origin, TLS and Chromium."
+        ) from None
     finally:
         running.pop(pid, None)
         lock.release()
@@ -75,17 +102,21 @@ def scan(pid: str, owner: Owner, target: Target) -> dict[str, Any]:
     result["issues"].sort(key=lambda i: rank.index(i["severity"]))
     result["walks"] = []
     for a in p["people"][-target.count :]:
-        reaction, _ = generate(
-            Reaction,
-            "Give one short simulated first-person reaction to the observed path. Never invent findings.",
-            {
-                "role": a["name"],
-                "goal": target.goal,
-                "priority": a["goal"],
-                "path": result["paths"][len(result["walks"])],
-            },
-            {"thought": a["objection"]},
-        )
+        try:
+            reaction, _ = generate(
+                Reaction,
+                "Give one short simulated first-person reaction to the observed path. Never invent findings.",
+                {
+                    "role": a["name"],
+                    "goal": target.goal,
+                    "priority": a["goal"],
+                    "path": result["paths"][len(result["walks"])],
+                },
+                {"thought": a["objection"]},
+            )
+        except HTTPException as exc:
+            result["ai_error"] = exc.detail
+            break
         result["walks"].append(
             {
                 "name": a["name"],

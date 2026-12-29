@@ -54,7 +54,7 @@ export default function Sites({ p, busy, act }: Props) {
             500,
           );
           act("scan", {
-            url: "http://localhost:4179",
+            url: f.get("url"),
             permission: true,
             count: Number(f.get("count")),
             goal: f.get("goal"),
@@ -65,10 +65,28 @@ export default function Sites({ p, busy, act }: Props) {
         }}
       >
         <h2>Persona site test</h2>
-        <p>Offline localhost demo · 3 pages · read-only</p>
+        <p>
+          Up to three public pages, read-only. External snapshots omit scripts,
+          forms and remote images. Layout can differ from the live site.
+        </p>
+        <label>
+          Public HTTPS page or local demo
+          <input
+            type="url"
+            name="url"
+            required
+            defaultValue="http://localhost:4179"
+            onChange={(e) => {
+              const c = e.currentTarget.form?.querySelector(
+                "input[type=checkbox]",
+              );
+              if (c instanceof HTMLInputElement) c.checked = false;
+            }}
+          />
+        </label>
         <label>
           <input style={{ width: 20 }} type="checkbox" required />I own this
-          demo or have permission
+          site or have permission to test it
         </label>
         <label>
           Goal
@@ -85,7 +103,7 @@ export default function Sites({ p, busy, act }: Props) {
             <option>3</option>
           </select>
         </label>
-        <button disabled={busy}>Test demo site</button>
+        <button disabled={busy}>Run site test</button>
       </form>
       {steps.length > 0 && (
         <ol aria-live="polite">
@@ -98,6 +116,9 @@ export default function Sites({ p, busy, act }: Props) {
       {report && (
         <article>
           <h2>Site findings</h2>
+          {report.ai_error && (
+            <p role="alert">Walkthrough unavailable. {report.ai_error}</p>
+          )}
           <p>
             Automated checks cover only part of accessibility. Simulated
             reactions need real user testing.
