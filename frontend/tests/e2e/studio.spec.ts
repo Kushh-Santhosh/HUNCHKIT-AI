@@ -58,6 +58,10 @@ for (const width of [390, 820, 1440])
     await expect(guest.getByText("Response saved")).toBeVisible();
     await guest.close();
     await expect(page.getByText("1 response collected")).toBeVisible();
+    await press("Run focus group");
+    await expect(page.getByText(/I hear/)).toHaveCount(3);
+    await press("Kill my idea");
+    await expect(page.getByText("What must be true")).toBeVisible();
     // flow
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),

@@ -1,0 +1,15 @@
+create table public.focus_groups (id uuid primary key default gen_random_uuid(), project_id uuid not null references public.projects on delete cascade, payload jsonb not null, created_at timestamptz not null default now());
+create index focus_groups_project on public.focus_groups(project_id);
+alter table public.focus_groups enable row level security;
+create policy read_owned on public.focus_groups for select to authenticated using(exists(select 1 from public.projects p where p.id=project_id and p.owner_id=(select auth.uid())));
+grant select on public.focus_groups to authenticated;
+create table public.focus_group_messages (id uuid primary key default gen_random_uuid(), project_id uuid not null references public.projects on delete cascade, payload jsonb not null, created_at timestamptz not null default now());
+create index focus_group_messages_project on public.focus_group_messages(project_id);
+alter table public.focus_group_messages enable row level security;
+create policy read_owned on public.focus_group_messages for select to authenticated using(exists(select 1 from public.projects p where p.id=project_id and p.owner_id=(select auth.uid())));
+grant select on public.focus_group_messages to authenticated;
+create table public.kill_reports (id uuid primary key default gen_random_uuid(), project_id uuid not null references public.projects on delete cascade, payload jsonb not null, created_at timestamptz not null default now());
+create index kill_reports_project on public.kill_reports(project_id);
+alter table public.kill_reports enable row level security;
+create policy read_owned on public.kill_reports for select to authenticated using(exists(select 1 from public.projects p where p.id=project_id and p.owner_id=(select auth.uid())));
+grant select on public.kill_reports to authenticated;

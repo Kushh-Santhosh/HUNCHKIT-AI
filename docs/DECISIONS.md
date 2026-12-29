@@ -9,3 +9,4 @@
 - Phase 3 — Demo replies use fixed stances. Each version has one transcript. Live output not verified.
 - Phase 4 — Offline fixed demo only. Node Playwright, bounded scripted persona paths and selected axe rules. No streaming step feed, arbitrary URL testing or remote screenshot bucket.
 - Phase 5 — One survey per project. Preserve the fragment link before reload. Loopback QR cannot be opened from a separate phone. Demo rate limit is per survey.
+- Phase 6 — Mock debate uses two scripted rounds. Competitors are unknown unless explicitly supplied and identified. Local storage retains the latest panel.

@@ -50,6 +50,13 @@ export type Project = {
     }[];
   };
 
+  discussion?: { id: string; speaker: string; text: string; person: string }[];
+  review?: {
+    risks: string[];
+    tests: string[];
+    competitors: string[];
+    source: string;
+  };
   research?: {
     source: string;
     source_ids: number[];

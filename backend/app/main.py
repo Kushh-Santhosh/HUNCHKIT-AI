@@ -5,6 +5,7 @@ from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from app.api.v1.groups import router as groups
 from app.api.v1.interviews import router as interviews
 from app.api.v1.projects import router as projects
 from app.api.v1.research import router as research
@@ -30,3 +31,4 @@ app.include_router(research, prefix="/api/v1")
 app.include_router(interviews, prefix="/api/v1")
 app.include_router(sites, prefix="/api/v1")
 app.include_router(surveys, prefix="/api/v1")
+app.include_router(groups, prefix="/api/v1")
