@@ -1,0 +1,48 @@
+body {
+  font: 16px/1.55 system-ui;
+  background: #f2f7f5;
+  color: #153530;
+  margin: 0;
+}
+main {
+  margin: auto;
+  max-width: 580px;
+  padding: 28px 20px;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font: 700 34px Georgia;
+}
+label {
+  display: block;
+  margin: 22px 0;
+  font-weight: 600;
+}
+select,
+button {
+  width: 100%;
+  font: inherit;
+  background: white;
+  color: inherit;
+  border: 1px solid #688b83;
+  border-radius: 9px;
+  padding: 12px;
+  margin-top: 8px;
+}
+button {
+  color: white;
+  background: #085e50;
+  font-weight: bold;
+}
+input {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+.consent {
+  font-weight: 400;
+}
+:focus-visible {
+  outline: 3px solid #915813;
+  outline-offset: 3px;
+}

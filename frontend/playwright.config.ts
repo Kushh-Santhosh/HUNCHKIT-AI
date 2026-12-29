@@ -19,7 +19,11 @@ export default defineConfig({
       url: "http://127.0.0.1:8000/health",
     },
     {
-      command: "npm run dev -- --hostname 127.0.0.1",
+      command: "npm run dev:phones",
+      env: {
+        SURVEY_IP: process.env.TEST_SURVEY_IP || "127.0.0.1",
+        SURVEY_PUBLIC_ORIGIN: "",
+      },
       url: "http://127.0.0.1:3000",
     },
   ],

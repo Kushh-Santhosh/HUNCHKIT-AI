@@ -47,7 +47,11 @@ export default function Surveys({ p }: Props) {
                 predictions: new FormData(e.currentTarget).getAll("prediction"),
                 questions: new FormData(e.currentTarget).getAll("question"),
               });
-              share(location.origin + "/respond#" + token);
+              share(
+                (process.env.NEXT_PUBLIC_SURVEY_ORIGIN || location.origin) +
+                  "/respond#" +
+                  token,
+              );
               set(await api(base + "live"));
             } catch (err) {
               say(String(err));
@@ -102,11 +106,21 @@ export default function Surveys({ p }: Props) {
                     >
                       Present live
                     </button>
-                    <QRCodeSVG value={link} marginSize={3} />
+                    <QRCodeSVG
+                      value={link}
+                      size={224}
+                      marginSize={4}
+                      style={{ maxWidth: "100%", height: "auto" }}
+                    />
                     <a href={link} target="_blank" rel="noreferrer">
                       Answer survey
                     </a>
-                    <p>Loopback links work on this Mac only.</p>
+                    <p>
+                      {new URL(link).origin} ·{" "}
+                      {process.env.NEXT_PUBLIC_SURVEY_ORIGIN
+                        ? "Scan to answer"
+                        : "This Mac only"}
+                    </p>
                   </>
                 )}
                 <button

@@ -1,4 +1,6 @@
 // Exercise real cookies and project persistence.
+import jsQR from "jsqr";
+import { PNG } from "pngjs";
 import { test, expect } from "@playwright/test";
 for (const width of [390, 820, 1440])
   test("studio " + width, async ({ page }) => {
@@ -62,11 +64,31 @@ for (const width of [390, 820, 1440])
     ).toHaveCount(6);
     await press("Publish survey");
     const href = await page.getByText("Answer survey").getAttribute("href");
+    const origin =
+      "http://" + (process.env.TEST_SURVEY_IP || "127.0.0.1") + ":3100";
+    expect(new URL(href!).origin).toBe(origin);
+    for (const path of [
+      "/studio",
+      "/api/v1/projects",
+      "/docs",
+      "/api/health",
+    ]) {
+      const denied = await page.request.get(origin + path);
+      expect(denied.status()).toBe(404);
+    }
+    const qr = page.locator("svg[role=img],article svg").first();
+    const png = PNG.sync.read(await qr.screenshot({ timeout: 5000 }));
+    const decoded = jsQR(
+      new Uint8ClampedArray(png.data),
+      png.width,
+      png.height,
+    );
+    expect(Boolean(decoded && decoded.data === href)).toBe(true);
     const guest = await page
       .context()
       .browser()!
       .newPage({ viewport: { width, height: 900 } });
-    await guest.goto(href!);
+    await guest.goto(decoded!.data);
     await guest.getByRole("checkbox").press("Space");
     for (const select of await guest.getByRole("combobox").all())
       await select.selectOption("Yes");

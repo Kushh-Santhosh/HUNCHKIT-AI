@@ -8,9 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "format:check": "prettier --check app components lib tests *.ts *.mjs",
+    "format:check": "prettier --check app components lib tests phone *.ts *.mjs",
     "test": "playwright test",
-    "test:rls": "node rls.mjs"
+    "test:rls": "node rls.mjs",
+    "dev:phones": "node phones.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -33,10 +34,13 @@
     "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pngjs": "^6.0.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
     "prettier": "^3.10.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
