@@ -22,6 +22,14 @@ export async function api<T>(
   return value;
 }
 export type Project = {
+  research?: {
+    source: string;
+    source_ids: number[];
+    finding: string;
+    segments: string[];
+    unknowns: string[];
+    run: { mode: string };
+  };
   id: string;
   title: string;
   problem: string;

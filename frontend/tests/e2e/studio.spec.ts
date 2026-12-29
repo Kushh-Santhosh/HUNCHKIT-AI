@@ -24,6 +24,9 @@ for (const width of [390, 820, 1440])
     await login("Sign in");
     await press("Campus");
     await expect(page.getByLabel("Project name")).toHaveValue("Campus");
+    await page.getByLabel("Founder source").fill("Signups close early");
+    await press("Run research");
+    await expect(page.getByText("Customer segments")).toBeVisible();
     // flow
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),

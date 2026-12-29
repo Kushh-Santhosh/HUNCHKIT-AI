@@ -1,0 +1,80 @@
+// Keep persisted work visible when a new request fails.
+import { api, Project } from "@/lib/api/client";
+import { useState } from "react";
+export default function Tools({
+  p,
+  refresh,
+}: {
+  p: Project;
+  refresh: () => Promise<void>;
+}) {
+  const [busy, set] = useState(false),
+    [error, show] = useState("");
+  async function act(path: string, data: object = {}) {
+    set(true);
+    show("");
+    try {
+      await api("projects/" + p.id + "/" + path, data);
+      await refresh();
+    } catch (e) {
+      show(String(e));
+    } finally {
+      set(false);
+    }
+  }
+  const r = p.research;
+  return (
+    <section>
+      {busy && <p role="status">Working…</p>}
+      {error && <p role="alert">{error}</p>}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          act("research", Object.fromEntries(new FormData(e.currentTarget)));
+        }}
+      >
+        <h2>Research</h2>
+        <label>
+          Founder source
+          <textarea
+            name="source"
+            maxLength={4000}
+            defaultValue={r?.source}
+            placeholder="Paste a source excerpt or leave blank to explore assumptions"
+          />
+        </label>
+        <button disabled={busy}>Run research</button>
+      </form>
+      {r && (
+        <article>
+          <b>
+            {r.run.mode === "mock"
+              ? "Simulated · Demo fixture"
+              : "Model analysis"}
+          </b>
+          <p>
+            {r.source_ids.length
+              ? "Founder source 1"
+              : "Inference · No evidence"}{" "}
+            — {r.finding}
+          </p>
+          {r.source && (
+            <details>
+              <summary>Source 1</summary>
+              {r.source}
+            </details>
+          )}
+          <h2>Open questions</h2>
+          {r.unknowns.map((q) => (
+            <p key={q}>{q}</p>
+          ))}
+          <h2>Customer segments</h2>
+          {r.segments.map((s) => (
+            <p key={s}>{s}</p>
+          ))}
+        </article>
+      )}
+      {/* more */}
+    </section>
+  );
+}

@@ -1,5 +1,6 @@
 "use client";
 // Restore sessions through an authenticated request.
+import Tools from "./tools";
 import { useState, useEffect } from "react";
 import { api, Project } from "@/lib/api/client";
 import "./studio.css";
@@ -118,7 +119,7 @@ export default function Studio() {
               {project.archived ? "Restore" : "Archive"}
             </button>
           </form>
-          {/* tools */}
+          <Tools p={project} refresh={refresh} />
         </>
       ) : (
         <>

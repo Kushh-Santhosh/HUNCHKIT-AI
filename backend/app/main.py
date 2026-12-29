@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 from app.api.v1.projects import router as projects
+from app.api.v1.research import router as research
 from app.security.auth import router as auth
 
 app = FastAPI(title="HunchKit")
@@ -22,3 +23,4 @@ def health() -> Health:
 
 app.include_router(auth, prefix="/api/v1")
 app.include_router(projects, prefix="/api/v1")
+app.include_router(research, prefix="/api/v1")

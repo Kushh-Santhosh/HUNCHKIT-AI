@@ -1,7 +1,7 @@
 # Handoff — start here
 
-Latest local milestone [Phase 1](handoff/PHASE-1.md). See its limits before continuing.
-Next step: Build source-grounded research and ICPs locally. Review dev migration before any hosted work.
+Latest local milestone [Phase 2](handoff/PHASE-2.md). See its limits before continuing.
+Next step: Build versioned personas and interviews.
 
 ## Needs Kushal
 - Supply a development Supabase project and review migrations before applying them. Hosted auth and RLS remain unverified. Local data uses authenticated SQLite.

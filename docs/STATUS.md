@@ -18,3 +18,4 @@
 |Insights|No|No|Unknown|Not started|
 |Report|No|No|Unknown|Not started|
 |Phase 1 — Add cookie sessions and private project management|Local scope|Local suite|See note|[Limits](handoff/PHASE-1.md)|
+|Phase 2 — Save founder sources, findings and customer segments|Local scope|Local suite|See note|[Limits](handoff/PHASE-2.md)|
