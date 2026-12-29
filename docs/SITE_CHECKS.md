@@ -8,3 +8,7 @@ The reader checks robots.txt, resolves addresses for every fetch, blocks non-pub
 
 - fensta.in returned HTTP 307 for robots.txt to www.fensta.in. The origin guard stopped before following the redirect.
 - fensta-frontend-ashen.vercel.app returned HTTP 200 for /, /explore and /events. Six snapshots rendered. One 390 px snapshot flagged six small controls. No login, signup, form submission or model calls occurred.
+
+## Resumed practice checks — 29 December 2026
+
+Only the two approved practice sites were checked after resumption. No form interactions, accounts, or writes. TodoMVC redirected to /todomvc/ on the same host and returned 200. Books to Scrape returned 200 at /. The offline renderer produced four snapshots. At 390 and 1440 px respectively, the static layout heuristic flagged 2 and 3 small controls on TodoMVC and 61 and 68 on Books to Scrape. These counts are candidates for visual review, not confirmed live accessibility violations. Scripts and forms were omitted.

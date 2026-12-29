@@ -28,4 +28,4 @@
 |Integration 1 — Select live AI and isolate mock tests|Partial|Local suite|See note|[Evidence](handoff/INTEGRATION-1.md)|
 |Integration 2 — Add one-search research and verify citations|Partial|Local suite|See note|[Evidence](handoff/INTEGRATION-2.md)|
 |Integration 3 — Route development persistence through Supabase and test RLS|Partial|Local suite|See note|[Evidence](handoff/INTEGRATION-3.md)|
-|Integration 4 — read-only snapshots|Local implementation|17 backend, 6 browser, RLS checks passed|Practice targets pending resume|[Pause point](HANDOFF.md)|
+|Integration 4 — read-only snapshots|Local implementation|17 backend, 6 browser, RLS checks passed|Two approved practice sites checked|[Pause point](HANDOFF.md)|

@@ -1,7 +1,6 @@
-# Handoff — PAUSED by Kushal
+# Handoff — integration 4 verified
 
-Do nothing until Kushal writes **resume**. Then read this file first and continue from this checkpoint without repeating completed work.
-
+Resumed on 29 December. Both authorized practice sites returned HTTP 200 and produced four offline snapshots. See SITE_CHECKS.md. Next: integration 5, survey-only Wi-Fi sharing.
 ## Stopped at integration 4 — public site checks
 
 Local implementation committed at tag integration-4. The guarded HTTPS reader, offline Chromium rendering, permission form and tests are in place. Ruff, formatting, strict mypy, ESLint, Prettier, TypeScript and production build passed. 17 backend tests and 6 browser tests passed. Local PostgreSQL verified RLS on 25 tables. Temporary test servers and browsers have exited. No pushes or deployments.
