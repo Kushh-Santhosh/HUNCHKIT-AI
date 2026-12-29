@@ -1,7 +1,7 @@
 # Handoff — start here
 
-Latest local milestone [Phase 3](handoff/PHASE-3.md). See its limits before continuing.
-Next step: Build a read-only localhost fixture scan and walkthrough.
+Latest local milestone [Phase 4](handoff/PHASE-4.md). See its limits before continuing.
+Next step: Add consented surveys and local QR presentation.
 
 ## Needs Kushal
 - Supply a development Supabase project and review migrations before applying them. Hosted auth and RLS remain unverified. Local data uses authenticated SQLite.

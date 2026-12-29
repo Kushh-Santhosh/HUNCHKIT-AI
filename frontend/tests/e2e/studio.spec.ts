@@ -31,6 +31,19 @@ for (const width of [390, 820, 1440])
     await page.getByLabel("Interview question").fill("Would you switch?");
     await press("Ask persona");
     await expect(page.getByText(/My priority/)).toBeVisible();
+    if (width === 390) {
+      await page.getByLabel("I own this demo").press("Space");
+      await press("Test demo site");
+      for (const evidence of [
+        "Horizontal overflow",
+        "Demo pricing error",
+        "Price below three screens",
+        "missing.html",
+      ])
+        await expect(
+          page.getByText(evidence, { exact: false }).first(),
+        ).toBeVisible({ timeout: 45000 });
+    }
     // flow
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),

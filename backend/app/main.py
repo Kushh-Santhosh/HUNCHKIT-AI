@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from app.api.v1.interviews import router as interviews
 from app.api.v1.projects import router as projects
 from app.api.v1.research import router as research
+from app.api.v1.sites import router as sites
 from app.security.auth import router as auth
 
 app = FastAPI(title="HunchKit")
@@ -26,3 +27,4 @@ app.include_router(auth, prefix="/api/v1")
 app.include_router(projects, prefix="/api/v1")
 app.include_router(research, prefix="/api/v1")
 app.include_router(interviews, prefix="/api/v1")
+app.include_router(sites, prefix="/api/v1")

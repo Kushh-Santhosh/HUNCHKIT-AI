@@ -32,6 +32,23 @@ export type Project = {
     evidence: string;
   }[];
   chats?: Record<string, { id: string; question: string; reply: string }[]>;
+  scan?: {
+    issues: {
+      file: string;
+      width: number;
+      severity: string;
+      evidence: string;
+      fix: string;
+    }[];
+    pages: { file: string; width: number; image: string; load: number }[];
+    walks: {
+      name: string;
+      goal: string;
+      thought: string;
+      step: string;
+      outcome: string;
+    }[];
+  };
   research?: {
     source: string;
     source_ids: number[];

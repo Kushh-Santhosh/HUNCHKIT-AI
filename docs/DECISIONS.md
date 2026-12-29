@@ -7,3 +7,4 @@
 - Phase 1 — SQLite for demo. Supabase token verification path untested, no auto-refresh or hosted project persistence.
 - Phase 2 — Single pasted source per run, no live verification. Local results replace the current analysis. Remote migrations are schema drafts.
 - Phase 3 — Demo replies use fixed stances. Each version has one transcript. Live output not verified.
+- Phase 4 — Offline fixed demo only. Node Playwright, bounded scripted persona paths and selected axe rules. No streaming step feed, arbitrary URL testing or remote screenshot bucket.

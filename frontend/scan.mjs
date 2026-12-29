@@ -5,6 +5,19 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const root = "http://localhost:4179";
 const files = ["index.html", "pricing.html", "signup.html"];
+function guard(route) {
+  const req = route.request(),
+    url = new URL(req.url());
+  if (url.origin !== root || !["GET", "HEAD"].includes(req.method()))
+    return route.abort();
+  const file = url.pathname.slice(1);
+  return files.includes(file)
+    ? route.fulfill({
+        contentType: "text/html",
+        body: readFileSync(new URL("../demo-site/" + file, import.meta.url)),
+      })
+    : route.fulfill({ status: 404, body: "Missing" });
+}
 const browser = await chromium.launch();
 const issues = [],
   pages = [];
@@ -16,21 +29,7 @@ try {
       acceptDownloads: false,
     });
     page.setDefaultTimeout(3000);
-    await page.route("**/*", (route) => {
-      const req = route.request(),
-        url = new URL(req.url());
-      if (url.origin !== root || !["GET", "HEAD"].includes(req.method()))
-        return route.abort();
-      const file = url.pathname.slice(1);
-      return files.includes(file)
-        ? route.fulfill({
-            contentType: "text/html",
-            body: readFileSync(
-              new URL("../demo-site/" + file, import.meta.url),
-            ),
-          })
-        : route.fulfill({ status: 404, body: "Missing" });
-    });
+    await page.route("**/*", guard);
     let file;
     function issue(severity, evidence, fix) {
       issues.push({ file, width, severity, evidence, fix });
@@ -99,7 +98,7 @@ try {
         issue("Major", v, "Correct the accessibility violation.");
       for (const href of snapshot.links) {
         const status = await page.evaluate(
-          async (url) => (await fetch(url, { method: "HEAD" })).status,
+          async (url) => (await fetch(url, { method: "GET" })).status,
           href,
         );
         if (status >= 400)
@@ -122,7 +121,36 @@ try {
     }
     await page.close();
   }
-  console.log(JSON.stringify({ pages, issues }));
+  const paths = [];
+  for (let i = 0; i < Number(process.argv[2]); i++) {
+    const page = await browser.newPage({
+      serviceWorkers: "block",
+      acceptDownloads: false,
+    });
+    await page.route("**/*", guard);
+    await page.goto(root + "/index.html");
+    const price = process.argv[3] === "Find price";
+    await page
+      .locator(price ? 'a[href="/pricing.html"]' : 'a[href="/signup.html"]')
+      .press("Enter", { timeout: 2000 });
+    await page.waitForURL(root + (price ? "/pricing.html" : "/signup.html"), {
+      timeout: 2500,
+    });
+    const hidden = await page.evaluate(
+      () =>
+        document.querySelector("#price")?.getBoundingClientRect().top >
+        innerHeight * 3,
+    );
+    paths.push({
+      step: price
+        ? "Pricing → " +
+          (hidden ? "price below three screens" : "price visible")
+        : "Join → stopped before submission",
+      outcome: price ? (hidden ? "gave up" : "reached") : "blocked",
+    });
+    await page.close();
+  }
+  console.log(JSON.stringify({ pages, issues, paths }));
 } finally {
   await browser.close();
 }
