@@ -1,6 +1,9 @@
 // Never allow arbitrary navigation from the demo.
-import { Props } from "@/lib/api/client";
+import { useState } from "react";
+import { api, Props } from "@/lib/api/client";
 export default function Sites({ p, busy, act }: Props) {
+  const [steps, feed] = useState<string[]>([]),
+    [notice, notify] = useState("");
   if (!p.people) return null;
   const report = p.scan;
   const rows =
@@ -38,11 +41,26 @@ export default function Sites({ p, busy, act }: Props) {
         onSubmit={(e) => {
           e.preventDefault();
           const f = new FormData(e.currentTarget);
+          feed(["Starting isolated Chromium…"]);
+          const timer = setInterval(
+            () =>
+              api<string[]>("projects/" + p.id + "/scan-progress")
+                .then((lines) => {
+                  if (lines.length) feed(lines);
+                })
+                .catch(() =>
+                  notify("Progress unavailable. Waiting for the final report."),
+                ),
+            500,
+          );
           act("scan", {
             url: "http://localhost:4179",
             permission: true,
             count: Number(f.get("count")),
             goal: f.get("goal"),
+          }).finally(() => {
+            clearInterval(timer);
+            feed([]);
           });
         }}
       >
@@ -69,6 +87,14 @@ export default function Sites({ p, busy, act }: Props) {
         </label>
         <button disabled={busy}>Test demo site</button>
       </form>
+      {steps.length > 0 && (
+        <ol aria-live="polite">
+          {steps.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ol>
+      )}
+      {notice && <p role="status">{notice}</p>}
       {report && (
         <article>
           <h2>Site findings</h2>
@@ -77,9 +103,18 @@ export default function Sites({ p, busy, act }: Props) {
             reactions need real user testing.
           </p>
           {rows.map((row, i) => (
-            <div key={i}>
+            <div className="finding" key={i}>
               {row}
-              <button onClick={() => navigator.clipboard.writeText(row)}>
+              <button
+                onClick={() =>
+                  navigator.clipboard
+                    .writeText(row)
+                    .then(() => notify("Fix prompt copied"))
+                    .catch(() =>
+                      notify("Select the fix text and copy manually."),
+                    )
+                }
+              >
                 Copy fix prompt
               </button>
             </div>
@@ -94,7 +129,7 @@ export default function Sites({ p, busy, act }: Props) {
               </summary>
               {page.image ? (
                 <a
-                  download={page.file + ".jpg"}
+                  download={page.file + "-" + page.width + ".jpg"}
                   href={"data:image/jpeg;base64," + page.image}
                 >
                   Save screenshot
@@ -108,7 +143,13 @@ export default function Sites({ p, busy, act }: Props) {
             download="site.md"
             href={
               "data:text/markdown;charset=utf-8," +
-              encodeURIComponent([...rows, ...walks].join("\n\n"))
+              encodeURIComponent(
+                [
+                  "Technical findings are observed. Simulated reactions require real user testing.",
+                  ...rows,
+                  ...walks,
+                ].join("\n\n"),
+              )
             }
           >
             Download findings

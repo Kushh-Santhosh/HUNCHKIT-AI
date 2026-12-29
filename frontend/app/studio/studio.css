@@ -39,7 +39,7 @@
 .studio label {
   display: block;
   font-weight: 600;
-  text-transform: capitalize;
+
   margin: 12px 0;
 }
 .studio input,
@@ -78,4 +78,145 @@
   overflow: auto;
   background: white;
   padding: 32px;
+}
+
+.studio header span {
+  font-size: 13px;
+  color: #3d625b;
+}
+.studio header strong:before {
+  content: "";
+  display: inline-block;
+  background: #107967;
+  width: 15px;
+  height: 20px;
+  border-radius: 3px 10px 3px 10px;
+  margin-right: 8px;
+}
+.studio .account {
+  max-width: 580px;
+  margin: 7vh auto;
+  background: #fff;
+  border: 1px solid #c8dbd5;
+  box-shadow: 0 12px 36px #164e4110;
+}
+.studio .account h1 {
+  font-size: clamp(30px, 4vw, 42px);
+  margin-top: 0;
+  letter-spacing: -1.3px;
+}
+.studio .account p {
+  max-width: 48ch;
+  margin-bottom: 28px;
+}
+.studio header button,
+.studio .account button:first-of-type,
+.studio nav a {
+  background: white;
+  color: #085e50;
+  border: 1px solid #9bbab1;
+}
+.studio nav {
+  margin: 24px 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+.studio nav a {
+  font-size: 14px;
+  padding: 9px 12px;
+  font-weight: 600;
+}
+.studio nav a:hover,
+.studio summary:hover {
+  background: #dcefe7;
+}
+.studio :focus-visible {
+  outline: 3px solid #915813;
+  outline-offset: 3px;
+}
+.studio summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-weight: 600;
+}
+.studio article p {
+  margin: 10px 0;
+}
+.studio article form {
+  background: white;
+  padding: 16px;
+}
+.studio h3 {
+  font-weight: 700;
+  margin-top: 18px;
+}
+.studio [role="alert"],
+.studio section > [role="status"] {
+  position: sticky;
+  top: 8px;
+  z-index: 2;
+  background: #fff4d8;
+  border: 1px solid #a57f27;
+  border-radius: 10px;
+  padding: 14px;
+}
+.studio input[type="checkbox"] {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 6px 8px 6px 0;
+  accent-color: #085e50;
+}
+.studio pre {
+  margin-top: 16px;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+}
+.studio [id] {
+  scroll-margin-top: 16px;
+}
+.studio textarea {
+  min-height: 120px;
+}
+@media (min-width: 720px) {
+  .studio .idea {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+  }
+  .studio .idea h2 {
+    grid-column: 1/-1;
+  }
+  .studio .idea label {
+    margin: 0;
+  }
+}
+@media (max-width: 520px) {
+  .studio {
+    padding: 16px;
+  }
+  .studio header span {
+    order: 3;
+    width: 100%;
+  }
+  .studio button {
+    font-size: 15px;
+  }
+  .studio article form {
+    padding: 10px;
+  }
+  .studio nav a {
+    padding: 9px;
+  }
+}
+.studio .finding {
+  border-top: 1px solid #c5dad4;
+  padding: 14px 0;
+}
+.studio .finding button {
+  display: block;
+  font-size: 14px;
+}
+.studio article > details {
+  border-top: 1px solid #c5dad4;
 }

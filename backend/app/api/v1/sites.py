@@ -2,6 +2,7 @@
 
 import json
 import subprocess
+import tempfile
 from pathlib import Path
 from threading import Lock
 from typing import Any, Literal
@@ -14,6 +15,19 @@ from app.repositories.projects import owned, save
 
 router = APIRouter()
 lock = Lock()
+running: dict[str, Path] = {}
+
+
+@router.get("/projects/{pid}/scan-progress")
+def progress(pid: str, owner: Owner) -> list[str]:
+    owned(owner, pid)
+    path = running.get(pid)
+    if path:
+        try:
+            return path.read_text().splitlines()
+        except FileNotFoundError:
+            return []
+    return []
 
 
 class Target(BaseModel):
@@ -31,17 +45,24 @@ def scan(pid: str, owner: Owner, target: Target) -> dict[str, Any]:
     if not lock.acquire(False):
         raise HTTPException(409, "Another scan is running")
     try:
-        raw = subprocess.run(
-            ["node", "scan.mjs", str(target.count), target.goal],
-            cwd=Path(__file__).resolve().parents[4] / "frontend",
-            capture_output=True,
-            timeout=40,
-            check=True,
-        )
-        result = json.loads(raw.stdout)
+        with tempfile.TemporaryDirectory(
+            dir=Path(__file__).resolve().parents[3]
+        ) as tmp:
+            path = Path(tmp) / "progress"
+            running[pid] = path
+            raw = subprocess.run(
+                ["node", "scan.mjs", str(target.count), target.goal, str(path)],
+                cwd=Path(__file__).resolve().parents[4] / "frontend",
+                capture_output=True,
+                timeout=40,
+                check=True,
+            )
+            result = json.loads(raw.stdout)
+            result["steps"] = path.read_text().splitlines()
     except (subprocess.SubprocessError, ValueError):
         raise HTTPException(502, "Scan failed. Check Chromium installation.") from None
     finally:
+        running.pop(pid, None)
         lock.release()
     rank = ["Blocker", "Major", "Minor", "Polish"]
     result["issues"].sort(key=lambda i: rank.index(i["severity"]))
@@ -55,6 +76,7 @@ def scan(pid: str, owner: Owner, target: Target) -> dict[str, Any]:
                 **result["paths"][len(result["walks"])],
             }
         )
+    p = owned(owner, pid)
     p["scan"] = result
     save(owner, p)
     return p

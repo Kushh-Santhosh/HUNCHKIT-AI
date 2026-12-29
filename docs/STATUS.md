@@ -24,3 +24,4 @@
 |Phase 5 — Publish consented surveys with QR, polling and hypothesis counts|Local scope|Local suite|See note|[Limits](handoff/PHASE-5.md)|
 |Phase 6 — Run a three-person debate and source-constrained risk review|Local scope|Local suite|See note|[Limits](handoff/PHASE-6.md)|
 |Phase 7 — Export linked hypotheses, survey denominators and site observations|Local scope|Local suite|See note|[Limits](handoff/PHASE-7.md)|
+|Phase 8 — Polish responsive navigation, show scan progress and rehearse the demo twice|Local scope|Local suite|See note|[Limits](handoff/PHASE-8.md)|

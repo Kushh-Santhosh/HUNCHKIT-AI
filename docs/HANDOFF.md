@@ -1,9 +1,12 @@
 # Handoff — start here
 
-Latest local milestone [Phase 7](handoff/PHASE-7.md). See its limits before continuing.
-Next step: Polish the demo, check all viewports and rehearse twice.
+Latest local milestone [Phase 8](handoff/PHASE-8.md). See its limits before continuing.
+Next step: Review the remaining integration gaps in HANDOFF.md before any hosted work. Stop at Phase 8.
 
 ## Needs Kushal
 - Supply a development Supabase project and review migrations before applying them. Hosted auth and RLS remain unverified. Local data uses authenticated SQLite.
 - No backend/.env was present. Live Anthropic verification needs a separately configured key and model. Use mock mode for the demo.
 - Public hosting and external testing are excluded. Use the local browser for demonstrations.
+
+## Remaining implementation work
+The phase tags are local milestones. The demo uses SQLite project documents. Before hosted use, complete normalized migrations and user-scoped repositories, SSR refresh, and two-user RLS tests. Live generation needs separate smoke verification. The site test now polls local scan progress but the rules, pages and paths are fixture-specific. One survey per project, loopback-only QR and exact-match agreement detection remain limits. No Phase 9 work has started.

@@ -11,3 +11,4 @@
 - Phase 5 — One survey per project. Preserve the fragment link before reload. Loopback QR cannot be opened from a separate phone. Demo rate limit is per survey.
 - Phase 6 — Mock debate uses two scripted rounds. Competitors are unknown unless explicitly supplied and identified. Local storage retains the latest panel.
 - Phase 7 — Heuristic extraction and identical-answer warnings only. No validation score or model-generated statistics.
+- Phase 8 — Local mock demo only. No physical phone, hosted demo, live AI, hosted CI or Supabase verification. Site paths are scripted. See docs/DEMO.md.

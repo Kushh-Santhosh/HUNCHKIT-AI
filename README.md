@@ -1,6 +1,6 @@
 # HunchKit
 
-Customer discovery for founders. Phase 0 provides a local connection check. Start with [the handoff](docs/HANDOFF.md).
+Open [the local research studio](http://127.0.0.1:3000/studio) after starting both services. Use [the demo script](docs/DEMO.md) for a full walkthrough. Start with [the handoff](docs/HANDOFF.md).
 
 Use Node 24+ with npm, Python 3.12 and uv. In two dedicated terminals run these blocks. The helper keeps tool caches under the repository and changes HOME for that shell. Close each terminal after stopping the service with Ctrl+C.
 

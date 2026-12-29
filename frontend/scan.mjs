@@ -1,8 +1,11 @@
 // Offline fixture origin. No request reaches a network socket.
 import { chromium } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
+function progress(line) {
+  if (process.argv[4]) appendFileSync(process.argv[4], line + "\n");
+}
 const root = "http://localhost:4179";
 const files = ["index.html", "pricing.html", "signup.html"];
 function guard(route) {
@@ -108,7 +111,8 @@ try {
       try {
         image = (
           await page.screenshot({
-            timeout: 1200,
+            timeout: 3500,
+            fullPage: true,
             mask: [page.locator("input,textarea")],
             type: "jpeg",
             quality: 45,
@@ -117,6 +121,7 @@ try {
       } catch {
         image = "";
       }
+      progress("Observed · " + file + " · " + width + "px");
       pages.push({ file, width, image, ...snapshot });
     }
     await page.close();
@@ -141,6 +146,7 @@ try {
         document.querySelector("#price")?.getBoundingClientRect().top >
         innerHeight * 3,
     );
+    progress("Simulated · Persona " + (i + 1) + " · " + process.argv[3]);
     paths.push({
       step: price
         ? "Pricing → " +

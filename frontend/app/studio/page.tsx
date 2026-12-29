@@ -34,7 +34,7 @@ export default function Studio() {
     <main className="studio">
       <header>
         <strong>HunchKit</strong>
-        <span>Research studio</span>
+        <span>Local demo · Simulated AI</span>
         {items && (
           <button
             onClick={() =>
@@ -54,6 +54,7 @@ export default function Studio() {
         <p>Checking session…</p>
       ) : items === null ? (
         <form
+          className="account"
           onSubmit={(e) => {
             e.preventDefault();
             const data = Object.fromEntries(new FormData(e.currentTarget));
@@ -66,14 +67,24 @@ export default function Studio() {
             });
           }}
         >
-          <h1>Your workspace</h1>
+          <h1>Your research studio</h1>
+          <p>
+            Explore a hunch, interview simulated customers and compare their
+            answers with a real survey.
+          </p>
           <label>
             Email
-            <input type="email" name="email" required />
+            <input autoComplete="email" type="email" name="email" required />
           </label>
           <label>
             Password
-            <input type="password" name="password" minLength={8} required />
+            <input
+              autoComplete="current-password"
+              type="password"
+              name="password"
+              minLength={8}
+              required
+            />
           </label>
           <button disabled={busy} value="login">
             Sign in
@@ -87,39 +98,42 @@ export default function Studio() {
           <button onClick={() => select("")}>← Projects</button>
           <h1>{project.title}</h1>
           <p>{project.problem}</p>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              const title = new FormData(e.currentTarget).get("title");
-              run(async () => {
-                await api("projects/" + selected, { title }, "PATCH");
-                await refresh();
-              });
-            }}
-          >
-            <label>
-              Project name
-              <input name="title" required defaultValue={project.title} />
-            </label>
-            <button>Rename</button>
-            <button
-              type="button"
-              onClick={() =>
+          <details>
+            <summary>Project settings</summary>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const title = new FormData(e.currentTarget).get("title");
                 run(async () => {
-                  await api(
-                    "projects/" + selected,
-                    { archived: !project.archived },
-                    "PATCH",
-                  );
+                  await api("projects/" + selected, { title }, "PATCH");
                   await refresh();
-                  select("");
-                })
-              }
+                });
+              }}
             >
-              {project.archived ? "Restore" : "Archive"}
-            </button>
-          </form>
-          <Tools p={project} refresh={refresh} />
+              <label>
+                Project name
+                <input name="title" required defaultValue={project.title} />
+              </label>
+              <button>Rename</button>
+              <button
+                type="button"
+                onClick={() =>
+                  run(async () => {
+                    await api(
+                      "projects/" + selected,
+                      { archived: !project.archived },
+                      "PATCH",
+                    );
+                    await refresh();
+                    select("");
+                  })
+                }
+              >
+                {project.archived ? "Restore" : "Archive"}
+              </button>
+            </form>
+          </details>
+          <Tools key={project.id} p={project} refresh={refresh} />
         </>
       ) : (
         <>
@@ -132,6 +146,7 @@ export default function Studio() {
             </button>
           ))}
           <form
+            className="idea"
             onSubmit={(e) => {
               e.preventDefault();
               const data = Object.fromEntries(new FormData(e.currentTarget));
@@ -152,7 +167,7 @@ export default function Studio() {
               "business_model",
             ].map((key) => (
               <label key={key}>
-                {key.replace("_", " ")}
+                {key[0].toUpperCase() + key.slice(1).replace("_", " ")}
                 <input name={key} required={key === "title"} />
               </label>
             ))}

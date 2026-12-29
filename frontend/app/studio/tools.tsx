@@ -30,9 +30,22 @@ export default function Tools({
   const r = p.research;
   return (
     <section>
+      <nav aria-label="Project sections">
+        <a href="#research">Research</a>
+        {r && <a href="#people">Interviews</a>}
+        {p.people && (
+          <>
+            <a href="#discussion">Focus group</a>
+            <a href="#scan">Site test</a>
+          </>
+        )}
+        <a href="#survey">Survey</a>
+        <a href="#report">Report</a>
+      </nav>
       {busy && <p role="status">Working…</p>}
       {error && <p role="alert">{error}</p>}
       <form
+        id="research"
         onSubmit={(e) => {
           e.preventDefault();
           act("research", Object.fromEntries(new FormData(e.currentTarget)));
@@ -79,12 +92,21 @@ export default function Tools({
           ))}
         </article>
       )}
-      <Interviews p={p} act={act} busy={busy} />
-      <Sites p={p} act={act} busy={busy} />
-      <Surveys p={p} act={act} busy={busy} />
-      <Groups p={p} act={act} busy={busy} />
-      <Reports p={p} act={act} busy={busy} />
-      {/* more */}
+      <div id="people">
+        <Interviews p={p} act={act} busy={busy} />
+      </div>
+      <div id="discussion">
+        <Groups p={p} act={act} busy={busy} />
+      </div>
+      <div id="scan">
+        <Sites p={p} act={act} busy={busy} />
+      </div>
+      <div id="survey">
+        <Surveys p={p} act={act} busy={busy} />
+      </div>
+      <div id="report">
+        <Reports p={p} act={act} busy={busy} />
+      </div>{" "}
     </section>
   );
 }

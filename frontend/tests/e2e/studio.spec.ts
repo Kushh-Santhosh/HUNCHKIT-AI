@@ -13,6 +13,12 @@ for (const width of [390, 820, 1440])
     async function press(name: string) {
       await page.getByRole("button", { name, exact: true }).press("Enter");
     }
+    await expect(page.getByLabel("Email")).toBeVisible();
+    if (process.env.REVIEW_DIR)
+      await page.screenshot({
+        path: process.env.REVIEW_DIR + "/account" + width + ".png",
+        timeout: 5000,
+      });
     await login("Create account");
     await page.getByLabel("title").fill("Campus");
     await page.getByLabel("problem").fill("Late registrations");
@@ -31,7 +37,7 @@ for (const width of [390, 820, 1440])
     await page.getByLabel("Interview question").fill("Would you switch?");
     await press("Ask persona");
     await expect(page.getByText(/My priority/)).toBeVisible();
-    if (width === 390) {
+    {
       await page.getByLabel("I own this demo").press("Space");
       await press("Test demo site");
       for (const evidence of [
@@ -44,6 +50,16 @@ for (const width of [390, 820, 1440])
           page.getByText(evidence, { exact: false }).first(),
         ).toBeVisible({ timeout: 45000 });
     }
+    if (process.env.REVIEW_DIR) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({
+        path: process.env.REVIEW_DIR + "/project" + width + ".png",
+        timeout: 5000,
+      });
+    }
+    await expect(
+      page.getByText("Save screenshot", { exact: true }),
+    ).toHaveCount(6);
     await press("Publish survey");
     const href = await page.getByText("Answer survey").getAttribute("href");
     const guest = await page
@@ -65,7 +81,22 @@ for (const width of [390, 820, 1440])
     await press("Build report");
     await expect(page.getByText("Export Markdown")).toBeVisible();
     await expect(page.getByText(/Yes: 1\/1/).first()).toBeVisible();
-    // flow
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await expect(
+      page.getByText(/Observed · pricing.html/).first(),
+    ).toBeVisible();
+    await press("Close survey");
+    await expect(page.getByText("Answer survey")).toHaveCount(0);
+    await page.getByText("Project settings").press("Enter");
+    await press("Archive");
+    await press("Campus · Archived");
+    await page.getByText("Project settings").press("Enter");
+    await press("Restore");
+    await expect(
+      page.getByRole("button", { name: "Campus", exact: true }),
+    ).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
